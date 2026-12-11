@@ -34,20 +34,12 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Configure Android permissions & Launcher Icons
+      - name: Configure Android permissions
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           if ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
-            sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />|' "$MANIFEST"
+            sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />|' "$MANIFEST"
           fi
-
-          for dir in android/app/src/main/res/mipmap-*; do
-            if [ -d "$dir" ] && [ -f "www/icon-512.png" ]; then
-              cp www/icon-512.png "$dir/ic_launcher.png"
-              cp www/icon-512.png "$dir/ic_launcher_round.png"
-              cp www/icon-512.png "$dir/ic_launcher_foreground.png"
-            fi
-          done
 
       - name: Make Gradle executable & Build Debug APK
         working-directory: android

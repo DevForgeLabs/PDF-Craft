@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Set up Java 17 (for Android Gradle)
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -34,22 +34,67 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Configure Android permissions
+      - name: Apply Custom PDF Craft Launcher Icon
+        run: |
+          RES="android/app/src/main/res"
+          rm -rf "$RES"/mipmap-*
+          mkdir -p "$RES/mipmap-anydpi-v26" "$RES/drawable" "$RES/values"
+
+          cat << 'EOF' > "$RES/values/ic_launcher_background.xml"
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#E11D48</color>
+          </resources>
+          EOF
+
+          cat << 'EOF' > "$RES/drawable/ic_launcher_foreground.xml"
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp"
+              android:height="108dp"
+              android:viewportWidth="108"
+              android:viewportHeight="108">
+              <path
+                  android:fillColor="#FFFFFF"
+                  android:pathData="M34,24h28l16,16v40c0,3.3 -2.7,6 -6,6H34c-3.3,0 -6,-2.7 -6,-6V30C28,26.7 30.7,24 34,24z"/>
+              <path
+                  android:fillColor="#FDA4AF"
+                  android:pathData="M62,24v12c0,2.2 1.8,4 4,4h12z"/>
+              <path
+                  android:fillColor="#E11D48"
+                  android:pathData="M37,62h34v4H37zM37,70h34v4H37zM37,78h22v4H37z"/>
+          </vector>
+          EOF
+
+          cat << 'EOF' > "$RES/mipmap-anydpi-v26/ic_launcher.xml"
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background"/>
+              <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+          </adaptive-icon>
+          EOF
+
+          cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+
+      - name: Configure Camera & Downloads Permissions
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           if ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
-            sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />|' "$MANIFEST"
+            sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />|' "$MANIFEST"
+          fi
+          if ! grep -q "requestLegacyExternalStorage" "$MANIFEST"; then
+            sed -i 's|<application|<application android:requestLegacyExternalStorage="true"|' "$MANIFEST"
           fi
 
-      - name: Make Gradle executable & Build Debug APK
+      - name: Build PDF Craft Debug APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload PDF Craft APK Artifact
+      - name: Upload PDF Craft v2.beta APK
         uses: actions/upload-artifact@v4
         with:
-          name: PDF-Craft-Android-APK
+          name: PDF-Craft-v2.beta-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30

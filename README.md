@@ -15,4 +15,3 @@ A next-generation, zero-lag AMOLED black PDF Scanner and Document Toolkit built 
 2. Upload all files from this ZIP preserving the exact folder layout (`www/`, `.github/workflows/`, `package.json`, `capacitor.config.json`).
 3. Push to the `main` branch (or open **Actions → Build PDF Craft Android APK → Run workflow**).
 4. Once complete, open the workflow run and download **PDF-Craft-Android-APK** under **Artifacts**.
-# PDF-Craft

@@ -2,103 +2,358 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>PDF Craft — Scanner, AI OCR &amp; PDF Toolkit</title>
-  <meta name="description" content="PDF Craft — Next-Gen Document Scanner, Hybrid AI OCR &amp; 16-in-1 PDF Toolkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>PDF Craft — DevForgeLabs</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23E11D48'/%3E%3Cpath d='M36 22h38l22 22v56a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z' fill='%23FFFFFF'/%3E%3Cpath d='M74 22v16a6 6 0 0 0 6 6h16z' fill='%23FDA4AF'/%3E%3Ctext x='62' y='66' font-family='system-ui,sans-serif' font-weight='900' font-size='18' fill='%23E11D48' text-anchor='middle'%3EPDF%3C/text%3E%3Crect x='40' y='76' width='44' height='5' rx='2.5' fill='%23E11D48'/%3E%3Crect x='40' y='86' width='44' height='5' rx='2.5' fill='%23E11D48'/%3E%3Crect x='40' y='96' width='28' height='5' rx='2.5' fill='%23E11D48'/%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-
-  <script>
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-  </script>
 
   <style>
     :root {
-      --bg-amoled: #000000;
-      --surface-1: #0B0D12;
-      --surface-2: #12151E;
-      --surface-3: #1A1F2E;
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --accent-red: #DC2626;
-      --accent-blue: #2563EB;
+      --bg-base: #000000;
+      --surface-card: rgba(18, 18, 24, 0.78);
+      --surface-elevated: rgba(28, 28, 36, 0.88);
+      --border-glass: rgba(255, 255, 255, 0.09);
+      --accent: #ef233c;
+      --accent-soft: rgba(239, 35, 60, 0.16);
+      --accent-glow: rgba(239, 35, 60, 0.42);
+      --glass-blur: 18px;
     }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
+
+    input, textarea {
+      user-select: text;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      min-height: 100dvh;
-      background-color: #000000;
-      color: #F8FAFC;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-base);
+      color: #f4f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      overscroll-behavior-y: none;
       overflow-x: hidden;
-      overflow-y: auto;
-      touch-action: pan-y;
-      -webkit-overflow-scrolling: touch;
     }
-    .card-panel {
-      background-color: #0B0D12;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      contain: layout style;
+
+    .glass-panel {
+      background: var(--surface-card);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--border-glass);
     }
-    .card-elevated {
-      background-color: #12151E;
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      contain: layout style;
+
+    .glass-elevated {
+      background: var(--surface-elevated);
+      backdrop-filter: blur(calc(var(--glass-blur) + 4px));
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px));
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .touch-btn {
-      min-height: 44px;
-      min-width: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      border-radius: 0.875rem;
-      font-weight: 600;
-      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
-      cursor: pointer;
-      user-select: none;
+
+    .tool-card {
+      background: linear-gradient(155deg, rgba(24, 24, 32, 0.92), rgba(14, 14, 19, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .touch-btn:active {
-      transform: scale(0.97);
+
+    .tool-card:active {
+      transform: scale3d(0.965, 0.965, 1);
+      border-color: var(--accent);
     }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes pulseRing {
-      0%, 100% { transform: scale(1); opacity: 0.35; }
-      50% { transform: scale(1.08); opacity: 0.12; }
+
+    .view-section {
+      display: none;
+      animation: fadeSlide 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .scan-pulse {
-      animation: pulseRing 2.6s infinite ease-in-out;
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translate3d(0, 6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .glass-dropdown-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 90;
+      background: rgba(16, 16, 22, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+      animation: fadeSlide 0.14s ease-out;
+    }
+
+    .scan-reticle {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--accent);
+      pointer-events: none;
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
     }
   </style>
 </head>
-<body class="bg-black text-slate-100 antialiased selection:bg-red-600/30 selection:text-white">
+<body class="min-h-screen pb-28">
 
-  <!-- Sticky Top App Header -->
-  <header class="sticky top-0 z-30 bg-black/95 border-b border-white/10 px-3 sm:px-5 py-2.5">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <img id="appLogoImg" src="./icon-192.png" onerror="this.src='data:image/png;base64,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'" alt="PDF Craft" class="w-10 h-10 rounded-xl object-contain bg-white p-0.5 shrink-0 shadow-md" />
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 glass-panel border-x-0 border-t-0 px-4 pt-3 pb-2.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Custom App Logo SVG matching uploaded PDF icon -->
+        <div class="w-10 h-10 rounded-xl shrink-0 shadow-lg flex items-center justify-center overflow-hidden" style="box-shadow: 0 4px 16px var(--accent-glow);">
+          <svg viewBox="0 0 128 128" class="w-full h-full">
+            <rect width="128" height="128" rx="28" fill="#E11D48"/>
+            <path d="M36 22h38l22 22v56a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="#FFFFFF"/>
+            <path d="M74 22v16a6 6 0 0 0 6 6h16z" fill="#FDA4AF"/>
+            <text x="62" y="66" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="19" fill="#E11D48" text-anchor="middle">PDF</text>
+            <rect x="40" y="76" width="44" height="5" rx="2.5" fill="#E11D48"/>
+            <rect x="40" y="86" width="44" height="5" rx="2.5" fill="#E11D48"/>
+            <rect x="40" y="96" width="28" height="5" rx="2.5" fill="#E11D48"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold tracking-tight text-white truncate">PDF Craft</h1>
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full border" style="background: var(--accent-soft); color: var(--accent); border-color: var(--accent-glow);">PRO</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 truncate">“Craft, scan &amp; master every page.”</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="document.getElementById('quickImportInput').click()" class="w-9 h-9 rounded-xl glass-elevated flex items-center justify-center text-zinc-200 active:scale-95 transition" title="Import PDF">
+          <i data-lucide="folder-plus" class="w-4 h-4" style="color: var(--accent);"></i>
+        </button>
+        <input id="quickImportInput" type="file" accept="application/pdf" multiple class="hidden" onchange="handleQuickImport(event)" />
+        <button onclick="switchTab('scan')" class="px-3.5 h-9 rounded-xl font-semibold text-xs text-white flex items-center gap-1.5 shadow-lg active:scale-95 transition" style="background: var(--accent); box-shadow: 0 4px 16px var(--accent-glow);">
+          <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+          <span>Scan</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-3xl mx-auto px-4 pt-3">
+
+    <!-- ==================== PANEL 1: HOME (RECENT PDFs) ==================== -->
+    <section id="view-home" class="view-section active space-y-4">
+      <!-- Quick Stats Banner -->
+      <div class="glass-panel rounded-2xl p-3.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-4">
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Saved PDFs</p>
+            <p id="statTotalFiles" class="text-lg font-bold text-white">0</p>
+          </div>
+          <div class="w-px h-7 bg-white/10"></div>
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Total Pages</p>
+            <p id="statTotalPages" class="text-lg font-bold text-white">0</p>
+          </div>
+          <div class="w-px h-7 bg-white/10"></div>
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Storage</p>
+            <p id="statTotalSize" class="text-lg font-bold text-white">0 KB</p>
+          </div>
+        </div>
+        <button onclick="openToolModal('create_blank')" class="px-3 py-2 rounded-xl text-xs font-semibold text-white flex items-center gap-1.5 active:scale-95 transition" style="background: var(--accent);">
+          <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+          <span>New PDF</span>
+        </button>
+      </div>
+
+      <!-- Search & Sort Bar -->
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="vaultSearchInput" type="text" placeholder="Search recent PDFs..." oninput="renderVaultList()" class="w-full h-10 pl-9 pr-3 rounded-xl glass-panel text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white/25" />
+        </div>
+        <div id="vaultSortMount" class="w-36 shrink-0"></div>
+      </div>
+
+      <!-- Recent PDFs List -->
+      <div id="vaultListContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== PANEL 2: ALL 20 TOOLS ==================== -->
+    <section id="view-tools" class="view-section space-y-3.5">
+      <!-- Dedicated Tools Sub-Navigation Bar -->
+      <div class="glass-panel rounded-2xl p-2 flex items-center gap-2">
+        <div id="toolCategoryChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1">
+          <button data-cat="all" onclick="setToolCategory('all')" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">All (20)</button>
+          <button data-cat="organize" onclick="setToolCategory('organize')" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Organize</button>
+          <button data-cat="convert" onclick="setToolCategory('convert')" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Convert</button>
+          <button data-cat="edit" onclick="setToolCategory('edit')" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Edit &amp; Sign</button>
+          <button data-cat="security" onclick="setToolCategory('security')" class="cat-chip px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">Inspect &amp; Lock</button>
+        </div>
+        <button onclick="toggleToolSearch()" class="w-8 h-8 rounded-xl bg-white/5 flex items-center justify-center text-zinc-300 shrink-0">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="toolSearchWrap" class="hidden">
+        <input id="toolSearchInput" type="text" placeholder="Filter 20 PDF tools..." oninput="renderToolsGrid()" class="w-full h-10 px-3.5 rounded-xl glass-panel text-xs text-white placeholder-zinc-500 focus:outline-none" />
+      </div>
+
+      <div>
+        <h2 class="text-base font-bold text-white">All 20 PDF &amp; Document Tools</h2>
+        <p class="text-xs text-zinc-400">Tap any tool to process documents immediately on your device</p>
+      </div>
+
+      <div id="toolsGrid" class="grid grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- ==================== PANEL 3 (CENTER): DOCUMENT SCANNER ==================== -->
+    <section id="view-scan" class="view-section space-y-4">
+      <div class="glass-panel rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">Smart Document Scanner</h2>
+            <p class="text-[11px] text-zinc-400">Live optical filter viewfinder &amp; batch PDF builder</p>
+          </div>
+          <span id="scanFilterBadge" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 text-zinc-200">Magic Color</span>
+        </div>
+
+        <!-- Live Camera Viewfinder -->
+        <div class="relative w-full aspect-[3/4] max-h-[380px] rounded-2xl bg-zinc-950 border border-white/10 overflow-hidden flex items-center justify-center">
+          <video id="scannerVideo" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
+          <div id="scannerPlaceholder" class="text-center p-6 space-y-3">
+            <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">
+              <i data-lucide="scan-line" class="w-7 h-7"></i>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-white">Camera Ready</p>
+              <p class="text-xs text-zinc-400 mt-0.5">Start live camera or import photos from gallery</p>
+            </div>
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <button onclick="startScannerCamera()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white flex items-center gap-1.5 shadow-lg active:scale-95 transition" style="background: var(--accent); box-shadow: 0 4px 16px var(--accent-glow);">
+                <i data-lucide="video" class="w-4 h-4"></i>
+                <span>Start Camera</span>
+              </button>
+              <button onclick="document.getElementById('scanGalleryInput').click()" class="px-4 py-2.5 rounded-xl text-xs font-semibold glass-elevated text-zinc-200 flex items-center gap-1.5 active:scale-95 transition">
+                <i data-lucide="image-plus" class="w-4 h-4"></i>
+                <span>Gallery</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Corner Reticles -->
+          <div class="scan-reticle top-3 left-3 border-t-2 border-l-2 rounded-tl-lg"></div>
+          <div class="scan-reticle top-3 right-3 border-t-2 border-r-2 rounded-tr-lg"></div>
+          <div class="scan-reticle bottom-3 left-3 border-b-2 border-l-2 rounded-bl-lg"></div>
+          <div class="scan-reticle bottom-3 right-3 border-b-2 border-r-2 rounded-br-lg"></div>
+          <div id="shutterFlash" class="absolute inset-0 bg-white opacity-0 pointer-events-none transition-opacity duration-150"></div>
+        </div>
+
+        <input id="scanGalleryInput" type="file" accept="image/*" multiple class="hidden" onchange="handleScanGalleryUpload(event)" />
+
+        <!-- Live Filter Selector -->
+        <div class="grid grid-cols-4 gap-1.5">
+          <button onclick="setScanFilter('magic')" data-sfilter="magic" class="sfilter-btn py-2 rounded-xl text-[11px] font-semibold bg-white/10 text-white">Magic Color</button>
+          <button onclick="setScanFilter('bw')" data-sfilter="bw" class="sfilter-btn py-2 rounded-xl text-[11px] font-semibold bg-white/5 text-zinc-400">B&amp;W Doc</button>
+          <button onclick="setScanFilter('gray')" data-sfilter="gray" class="sfilter-btn py-2 rounded-xl text-[11px] font-semibold bg-white/5 text-zinc-400">Grayscale</button>
+          <button onclick="setScanFilter('original')" data-sfilter="original" class="sfilter-btn py-2 rounded-xl text-[11px] font-semibold bg-white/5 text-zinc-400">Original</button>
+        </div>
+
+        <!-- Camera Controls -->
+        <div id="activeCameraControls" class="hidden flex items-center justify-between gap-2 pt-1">
+          <button onclick="stopScannerCamera()" class="px-3.5 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
+            <i data-lucide="video-off" class="w-4 h-4 text-rose-400"></i>
+            <span>Stop</span>
+          </button>
+          <button onclick="captureScannerFrame()" class="flex-1 py-3 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-2 shadow-lg active:scale-95 transition" style="background: var(--accent); box-shadow: 0 4px 18px var(--accent-glow);">
+            <i data-lucide="aperture" class="w-4 h-4"></i>
+            <span>Capture Page</span>
+          </button>
+          <button onclick="flipScannerCamera()" class="px-3.5 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>Flip</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scanned Pages Batch Tray -->
+      <div id="scannedBatchPanel" class="hidden glass-panel rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold text-white">Scanned Pages (<span id="scannedCountLabel">0</span>)</h3>
+          <button onclick="clearScannedPages()" class="text-[11px] text-rose-400 font-semibold">Clear All</button>
+        </div>
+        <div id="scannedPagesGrid" class="grid grid-cols-3 gap-2"></div>
+        <button onclick="exportScannedToPdf()" class="w-full py-3 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-2 shadow-lg active:scale-95 transition" style="background: var(--accent);">
+          <i data-lucide="file-check-2" class="w-4 h-4"></i>
+          <span>Save Scanned PDF to Downloads</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 4: AI OCR ==================== -->
+    <section id="view-ocr" class="view-section space-y-4">
+      <div class="glass-panel rounded-2xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">AI Optical Character Recognition</h2>
+            <p class="text-[11px] text-zinc-400">Extract editable text from images or scanned PDFs</p>
+          </div>
+          <div id="ocrLangMount" class="w-32"></div>
+        </div>
+
+        <label class="block border border-dashed border-white/20 rounded-2xl p-5 text-center cursor-pointer hover:border-white/40 transition">
+          <input id="ocrFileInput" type="file" accept="image/*,application/pdf" class="hidden" onchange="runOcrExtraction(event)" />
+          <div class="w-11 h-11 rounded-xl mx-auto mb-2 flex items-center justify-center bg-amber-500/15 text-amber-400">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <p class="text-xs font-semibold text-white">Tap to Select Image or PDF</p>
+          <p class="text-[11px] text-zinc-400 mt-0.5">Supports PNG, JPG, WebP &amp; PDF pages</p>
+        </label>
+
+        <div id="ocrProgressWrap" class="hidden space-y-1.5">
+          <div class="flex justify-between text-[11px] text-zinc-300">
+            <span id="ocrStatusLabel">Initializing engine...</span>
+            <span id="ocrPercentLabel">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+            <div id="ocrProgressBar" class="h-full transition-all duration-150" style="width: 0%; background: var(--accent);"></div>
+          </div>
+        </div>
+
+        <textarea id="ocrResultBox" rows="8" placeholder="Extracted text will appear here..." class="w-full rounded-xl bg-black/60 border border-white/10 p-3 text-xs text-zinc-100 placeholder-zinc-600 focus:outline-none"></textarea>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="copyOcrText()" class="py-2.5 rounded-xl glass-elevated text-xs font-semibold text-white flex items-center justify-center gap-1.5 active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy</span>
+          </button>
+          <button onclick="downloadOcrTxt()" class="py-2.5 rounded-xl glass-elevated text-xs font-semibold text-white flex items-center justify-center gap-1.5 active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span>.TXT</span>
+          </button>
+          <button onclick="downloadOcrPdf()" class="py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1.5 active:scale-95" style="background: var(--accent);">
+            <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+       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'" alt="PDF Craft" class="w-10 h-10 rounded-xl object-contain bg-white p-0.5 shrink-0 shadow-md" />
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">PDF Craft</h1>

@@ -415,4 +415,2600 @@
 
     <!-- ==================== PANEL 3: AI OCR ==================== -->
     <section id="panel-ocr" class="tab-panel space-y-4">
-      <div class="glass-card rounded-2xl p-4 sp
+      <div class="glass-card rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-extrabold text-white">Offline AI OCR Engine</h2>
+            <p class="text-xs text-zinc-400">Extract editable text from images or PDF pages</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-zinc-300">Tesseract v5</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="border-2 border-dashed border-white/15 hover:border-white/30 rounded-2xl p-4 text-center cursor-pointer bg-[#0b0b0f] flex flex-col items-center justify-center gap-1.5">
+            <i data-lucide="file-scan" class="w-6 h-6 accent-text"></i>
+            <span id="ocrFileLabel" class="text-xs font-bold text-white">Upload Image or PDF</span>
+            <span class="text-[11px] text-zinc-500">PNG, JPG, WEBP, or PDF</span>
+            <input type="file" accept="image/*,application/pdf" class="hidden" onchange="handleOcrFileSelect(event)" />
+          </label>
+
+          <div class="space-y-2.5">
+            <div>
+              <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Recognition Language</label>
+              <div id="ocrLangContainer"></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-24">
+                <label class="text-[11px] font-semibold text-zinc-400 block mb-1">PDF Page</label>
+                <input id="ocrPdfPageInput" type="number" min="1" value="1" class="w-full h-[42px] px-3 rounded-xl bg-[#0b0b0f] border border-white/10 text-xs text-white outline-none" />
+              </div>
+              <div class="flex-1 pt-5">
+                <button type="button" onclick="runOcrExtraction()" class="w-full h-[42px] rounded-xl accent-bg text-white font-bold text-xs flex items-center justify-center gap-1.5 accent-glow-shadow">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  <span>Extract Text</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="ocrProgressWrap" class="hidden space-y-1.5">
+          <div class="flex justify-between text-[11px] text-zinc-400">
+            <span id="ocrStatusText">Initializing OCR...</span>
+            <span id="ocrPercentText" class="font-mono accent-text font-bold">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-zinc-900 overflow-hidden">
+            <div id="ocrProgressBar" class="h-full accent-bg transition-all duration-150" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-zinc-300">Extracted Text</label>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="copyOcrText()" class="px-2.5 py-1.5 rounded-lg bg-[#13131a] hover:bg-zinc-800 border border-white/10 text-[11px] font-semibold text-zinc-200">Copy</button>
+              <button type="button" onclick="downloadOcrTxt()" class="px-2.5 py-1.5 rounded-lg bg-[#13131a] hover:bg-zinc-800 border border-white/10 text-[11px] font-semibold text-zinc-200">.TXT</button>
+              <button type="button" onclick="saveOcrAsPdf()" class="px-2.5 py-1.5 rounded-lg accent-bg text-[11px] font-bold text-white">Save PDF</button>
+            </div>
+          </div>
+          <textarea id="ocrResultTextarea" rows="8" placeholder="Recognized text will appear here..." class="w-full rounded-2xl bg-[#0b0b0f] border border-white/10 p-3.5 text-xs text-zinc-100 leading-relaxed outline-none focus:border-white/25"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 4: SETTINGS (AMOLED & GLASS CUSTOMIZER) ==================== -->
+    <section id="panel-settings" class="tab-panel space-y-4">
+      <div class="glass-card rounded-2xl p-4 space-y-4">
+        <div>
+          <h2 class="text-base font-extrabold text-white">AMOLED &amp; Glassmorphism Studio</h2>
+          <p class="text-xs text-zinc-400">Customize accent glow, surface opacity, and blur depth</p>
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-xs font-bold text-zinc-300 block">Accent Glow Theme</label>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="accentSwatchesGrid">
+            <button type="button" data-accent="crimson" onclick="setAccentTheme('crimson')" class="swatch-btn p-2.5 rounded-xl bg-[#0b0b0f] border border-white/10 flex items-center gap-2 text-xs font-semibold">
+              <span class="w-4 h-4 rounded-full bg-[#ef4444] shrink-0"></span><span>Crimson</span>
+            </button>
+            <button type="button" data-accent="coral" onclick="setAccentTheme('coral')" class="swatch-btn p-2.5 rounded-xl bg-[#0b0b0f] border border-white/10 flex items-center gap-2 text-xs font-semibold">
+              <span class="w-4 h-4 rounded-full bg-[#f66c5f] shrink-0"></span><span>Coral</span>
+            </button>
+            <button type="button" data-accent="emerald" onclick="setAccentTheme('emerald')" class="swatch-btn p-2.5 rounded-xl bg-[#0b0b0f] border border-white/10 flex items-center gap-2 text-xs font-semibold">
+              <span class="w-4 h-4 rounded-full bg-[#10b981] shrink-0"></span><span>Emerald</span>
+            </button>
+            <button type="button" data-accent="sapphire" onclick="setAccentTheme('sapphire')" class="swatch-btn p-2.5 rounded-xl bg-[#0b0b0f] border border-white/10 flex items-center gap-2 text-xs font-semibold">
+              <span class="w-4 h-4 rounded-full bg-[#3b82f6] shrink-0"></span><span>Sapphire</span>
+            </button>
+            <button type="button" data-accent="violet" onclick="setAccentTheme('violet')" class="swatch-btn p-2.5 rounded-xl bg-[#0b0b0f] border border-white/10 flex items-center gap-2 text-xs font-semibold">
+              <span class="w-4 h-4 rounded-full bg-[#8b5cf6] shrink-0"></span><span>Violet</span>
+            </button>
+            <button type="button" data-accent="amber" onclick="setAccentTheme('amber')" class="swatch-btn p-2.5 rounded-xl bg-[#0b0b0f] border border-white/10 flex items-center gap-2 text-xs font-semibold">
+              <span class="w-4 h-4 rounded-full bg-[#f59e0b] shrink-0"></span><span>Amber</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-xs font-bold text-zinc-300 block">Surface Material</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-surface="frosted" onclick="setSurfaceMode('frosted')" class="surface-btn py-2.5 px-3 rounded-xl border border-white/10 text-xs font-bold">Frosted Glass</button>
+            <button type="button" data-surface="amoled" onclick="setSurfaceMode('amoled')" class="surface-btn py-2.5 px-3 rounded-xl border border-white/10 text-xs font-bold">Pure Pitch #000</button>
+            <button type="button" data-surface="obsidian" onclick="setSurfaceMode('obsidian')" class="surface-btn py-2.5 px-3 rounded-xl border border-white/10 text-xs font-bold">Deep Obsidian</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div class="p-3 rounded-xl bg-[#0b0b0f] border border-white/10 space-y-2">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-zinc-300">Glass Blur Depth</span>
+              <span id="blurValLabel" class="font-mono accent-text font-bold">18px</span>
+            </div>
+            <input id="blurRangeInput" type="range" min="0" max="32" value="18" oninput="updateGlassSliders()" class="w-full" />
+          </div>
+
+          <div class="p-3 rounded-xl bg-[#0b0b0f] border border-white/10 space-y-2">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-zinc-300">Card Glass Opacity</span>
+              <span id="opacityValLabel" class="font-mono accent-text font-bold">78%</span>
+            </div>
+            <input id="opacityRangeInput" type="range" min="35" max="100" value="78" oninput="updateGlassSliders()" class="w-full" />
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 space-y-4">
+        <h3 class="text-sm font-extrabold text-white">Workflow &amp; Tool Defaults</h3>
+
+        <div class="flex items-center justify-between p-3 rounded-xl bg-[#0b0b0f] border border-white/10">
+          <div>
+            <p class="text-xs font-bold text-white">Auto-Save to Downloads Folder</p>
+            <p class="text-[11px] text-zinc-400">Export file directly to Downloads in addition to Home Vault</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="prefAutoDownload" type="checkbox" checked onchange="saveSettingsState()" class="sr-only peer" />
+            <div class="w-11 h-6 bg-zinc-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-500"></div>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between p-3 rounded-xl bg-[#0b0b0f] border border-white/10">
+          <div>
+            <p class="text-xs font-bold text-white">Visual Shutter Flash</p>
+            <p class="text-[11px] text-zinc-400">Trigger camera flash feedback when capturing pages</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="prefShutterFlash" type="checkbox" checked onchange="saveSettingsState()" class="sr-only peer" />
+            <div class="w-11 h-6 bg-zinc-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-500"></div>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-[#0b0b0f] border border-white/10 space-y-1.5">
+            <label class="text-xs font-bold text-white block">Default Signature / Author Name</label>
+            <input id="prefAuthorName" type="text" value="Aditya Singh" onchange="saveSettingsState()" class="w-full h-10 px-3 rounded-xl bg-[#13131a] border border-white/10 text-xs text-white outline-none" />
+          </div>
+
+          <div class="p-3 rounded-xl bg-[#0b0b0f] border border-white/10 space-y-1.5">
+            <label class="text-xs font-bold text-white block">Default Scan Filter</label>
+            <div id="prefScanFilterContainer"></div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[#0b0b0f] border border-white/10 space-y-1.5">
+            <label class="text-xs font-bold text-white block">Default Page Size (New PDFs)</label>
+            <div id="prefPageSizeContainer"></div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[#0b0b0f] border border-white/10 space-y-1.5">
+            <label class="text-xs font-bold text-white block">Compression Quality</label>
+            <div id="prefExportQualContainer"></div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[#0b0b0f] border border-white/10 space-y-1.5 sm:col-span-2">
+            <label class="text-xs font-bold text-white block">Default OCR Language</label>
+            <div id="prefOcrLangContainer"></div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="resetDefaultSettings()" class="px-3.5 py-2 rounded-xl bg-[#13131a] hover:bg-zinc-800 border border-white/10 text-xs font-bold text-zinc-200">
+              Reset Theme
+            </button>
+            <button type="button" onclick="clearAllVaultData()" class="px-3.5 py-2 rounded-xl bg-red-950/70 hover:bg-red-900/80 border border-red-500/40 text-xs font-bold text-red-200">
+              Clear Vault Data
+            </button>
+          </div>
+          <span class="text-[11px] text-zinc-400 font-mono font-bold">v2.beta</span>
+        </div>
+      </div>
+
+      <!-- Locked, Non-Editable Studio Credit Card -->
+      <div class="glass-card rounded-2xl p-4 border border-white/15 bg-gradient-to-r from-[#0b0b0f] via-black to-[#0b0b0f] select-none pointer-events-none" aria-readonly="true">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl accent-bg/20 border border-white/10 flex items-center justify-center accent-text shrink-0">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">Official Studio Credit</p>
+              <p class="text-xs sm:text-sm font-extrabold text-white mt-0.5">Made by DevForgeLabs - Aditya Singh</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-mono font-bold text-zinc-300">v2.beta</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 4-PANEL BOTTOM FROSTED-GLASS DOCK + CENTER SCANNER FAB ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-50 bottom-dock">
+    <div class="max-w-lg mx-auto px-3 pt-2 pb-1.5 grid grid-cols-5 items-end">
+      <button type="button" data-nav="home" onclick="switchPanel('home')" class="nav-btn flex flex-col items-center gap-1 py-1 text-zinc-400">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold">Home</span>
+      </button>
+
+      <button type="button" data-nav="tools" onclick="switchPanel('tools')" class="nav-btn flex flex-col items-center gap-1 py-1 text-zinc-400">
+        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold">Tools</span>
+      </button>
+
+      <div class="flex flex-col items-center -mt-6">
+        <button type="button" data-nav="scan" onclick="switchPanel('scan')" class="relative w-14 h-14 rounded-full accent-bg accent-glow-shadow border-2 border-white/25 flex items-center justify-center text-white active:scale-95 transition">
+          <i data-lucide="camera" class="w-6 h-6"></i>
+          <span id="fabScanBadge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-white text-black text-[10px] font-extrabold flex items-center justify-center shadow">0</span>
+        </button>
+        <span class="text-[10px] font-bold text-zinc-300 mt-1">Scan</span>
+      </div>
+
+      <button type="button" data-nav="ocr" onclick="switchPanel('ocr')" class="nav-btn flex flex-col items-center gap-1 py-1 text-zinc-400">
+        <i data-lucide="scan-text" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold">OCR</span>
+      </button>
+
+      <button type="button" data-nav="settings" onclick="switchPanel('settings')" class="nav-btn flex flex-col items-center gap-1 py-1 text-zinc-400">
+        <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold">Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== FULL / BOTTOM-SHEET TOOL WORKSPACE MODAL ==================== -->
+  <div id="toolModal" class="fixed inset-0 z-[90] hidden bg-black/85 backdrop-blur-xl flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-2xl max-h-[92vh] bg-[#0b0b0f] border border-white/15 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-black/60">
+        <div class="flex items-center gap-2.5">
+          <div id="modalToolIconWrap" class="w-9 h-9 rounded-xl accent-bg/20 border border-white/10 flex items-center justify-center accent-text">
+            <i data-lucide="wrench" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 id="modalToolTitle" class="text-sm font-extrabold text-white">Tool Title</h3>
+            <p id="modalToolDesc" class="text-[11px] text-zinc-400">Tool description</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeToolModal()" class="w-9 h-9 rounded-xl bg-[#13131a] hover:bg-zinc-800 border border-white/10 flex items-center justify-center text-zinc-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="modalBody" class="p-5 overflow-y-auto space-y-4 flex-1"></div>
+
+      <div id="modalFooter" class="px-5 py-3.5 border-t border-white/10 bg-black/70 flex items-center justify-between gap-3">
+        <button type="button" onclick="closeToolModal()" class="px-4 py-2.5 rounded-xl bg-[#13131a] hover:bg-zinc-800 text-xs font-semibold text-zinc-300">Cancel</button>
+        <button type="button" id="modalExecuteBtn" onclick="executeActiveTool()" class="px-5 py-2.5 rounded-xl accent-bg text-white text-xs font-extrabold accent-glow-shadow flex items-center gap-2">
+          <span>Process PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PDF PREVIEW MODAL ==================== -->
+  <div id="previewModal" class="fixed inset-0 z-[95] hidden bg-black/90 backdrop-blur-xl flex flex-col">
+    <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#0b0b0f]">
+      <div class="truncate pr-3">
+        <h3 id="previewModalTitle" class="text-sm font-extrabold text-white truncate">Document Preview</h3>
+        <p id="previewModalMeta" class="text-[11px] text-zinc-400">0 pages</p>
+      </div>
+      <button type="button" onclick="closePreviewModal()" class="px-3.5 py-2 rounded-xl bg-[#13131a] border border-white/10 text-xs font-bold text-white">Close</button>
+    </div>
+    <div id="previewPagesContainer" class="flex-1 overflow-y-auto p-4 space-y-4 max-w-3xl mx-auto w-full"></div>
+  </div>
+
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const { PDFDocument, rgb, degrees, StandardFonts } = window.PDFLib || {};
+
+    function sanitizePdfText(str) {
+      return String(str || '').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g, '?');
+    }
+
+    function safeRefreshIcons() {
+      try {
+        if (window.lucide && typeof lucide.createIcons === 'function') {
+          lucide.createIcons();
+        }
+      } catch (_) {}
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'border-emerald-500/40 bg-[#0b0b0f]/95 text-emerald-300',
+        error: 'border-red-500/50 bg-[#0b0b0f]/95 text-red-300',
+        info: 'border-white/15 bg-[#0b0b0f]/95 text-zinc-100'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-xl shadow-2xl text-xs font-bold flex items-center justify-between gap-2 transition-all duration-200 ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    function formatSize(bytes) {
+      if (!bytes || bytes <= 0) return '0 KB';
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
+        img.src = url;
+      });
+    }
+
+    function createGlassSelect({ id, options, value, onChange, openUp = false }) {
+      const wrap = document.createElement('div');
+      wrap.className = 'glass-select-wrap';
+      if (id) wrap.id = id;
+
+      let currentVal = value ?? options[0]?.value;
+      const getLabel = (v) => (options.find(o => String(o.value) === String(v)) || options[0])?.label || '';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'glass-select-btn';
+      btn.innerHTML = `<span class="truncate js-gs-label">${getLabel(currentVal)}</span><i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 shrink-0"></i>`;
+
+      const menu = document.createElement('div');
+      menu.className = `glass-select-menu hidden ${openUp ? 'open-up' : ''}`;
+
+      function renderOptions() {
+        menu.innerHTML = '';
+        options.forEach(opt => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          const isSel = String(opt.value) === String(currentVal);
+          item.className = `glass-select-option ${isSel ? 'selected' : ''}`;
+          item.innerHTML = `<span>${opt.label}</span>${isSel ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}`;
+          item.onclick = (e) => {
+            e.stopPropagation();
+            currentVal = opt.value;
+            btn.querySelector('.js-gs-label').textContent = opt.label;
+            menu.classList.add('hidden');
+            renderOptions();
+            safeRefreshIcons();
+            if (onChange) onChange(currentVal);
+          };
+          menu.appendChild(item);
+        });
+      }
+
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('.glass-select-menu').forEach(m => {
+          if (m !== menu) m.classList.add('hidden');
+        });
+        menu.classList.toggle('hidden');
+      };
+
+      wrap.getGlassValue = () => currentVal;
+      wrap.setGlassValue = (v) => {
+        currentVal = v;
+        btn.querySelector('.js-gs-label').textContent = getLabel(v);
+        renderOptions();
+        safeRefreshIcons();
+      };
+
+      renderOptions();
+      wrap.appendChild(btn);
+      wrap.appendChild(menu);
+      return wrap;
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.glass-select-menu').forEach(m => m.classList.add('hidden'));
+    });
+
+    // ==================== NAVIGATION & SETTINGS STATE ENGINE ====================
+    let activePanel = 'home';
+
+    const ACCENT_THEMES = {
+      crimson: { hex: '#ef4444', rgb: '239, 68, 68' },
+      coral: { hex: '#f66c5f', rgb: '246, 108, 95' },
+      emerald: { hex: '#10b981', rgb: '16, 185, 129' },
+      sapphire: { hex: '#3b82f6', rgb: '59, 130, 246' },
+      violet: { hex: '#8b5cf6', rgb: '139, 92, 246' },
+      amber: { hex: '#f59e0b', rgb: '245, 158, 11' }
+    };
+
+    const DEFAULT_UI_SETTINGS = {
+      accent: 'crimson',
+      surface: 'frosted',
+      blur: 18,
+      opacity: 78,
+      autoDownload: true,
+      shutterFlash: true,
+      authorName: 'Aditya Singh',
+      scanFilter: 'magic',
+      pageSize: 'a4',
+      exportQual: 'high',
+      ocrLang: 'eng'
+    };
+
+    let uiSettings = { ...DEFAULT_UI_SETTINGS };
+
+    function switchPanel(panelName) {
+      activePanel = panelName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(`panel-${panelName}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isMatch = btn.dataset.nav === panelName;
+        btn.classList.toggle('accent-text', isMatch);
+        btn.classList.toggle('text-zinc-400', !isMatch);
+      });
+      safeRefreshIcons();
+    }
+
+    function applyVisualSettings() {
+      const root = document.documentElement;
+      const accentObj = ACCENT_THEMES[uiSettings.accent] || ACCENT_THEMES.crimson;
+      root.style.setProperty('--accent-hex', accentObj.hex);
+      root.style.setProperty('--accent-rgb', accentObj.rgb);
+
+      const alpha = (uiSettings.opacity / 100).toFixed(2);
+      if (uiSettings.surface === 'amoled') {
+        root.style.setProperty('--bg-base', '#000000');
+        root.style.setProperty('--surface-bg', `rgba(0, 0, 0, ${alpha})`);
+        root.style.setProperty('--glass-blur', '0px');
+      } else if (uiSettings.surface === 'obsidian') {
+        root.style.setProperty('--bg-base', '#050508');
+        root.style.setProperty('--surface-bg', `rgba(11, 11, 16, ${alpha})`);
+        root.style.setProperty('--glass-blur', `${uiSettings.blur}px`);
+      } else {
+        root.style.setProperty('--bg-base', '#000000');
+        root.style.setProperty('--surface-bg', `rgba(19, 19, 26, ${alpha})`);
+        root.style.setProperty('--glass-blur', `${uiSettings.blur}px`);
+      }
+
+      document.querySelectorAll('.swatch-btn').forEach(b => {
+        b.classList.toggle('accent-border', b.dataset.accent === uiSettings.accent);
+      });
+      document.querySelectorAll('.surface-btn').forEach(b => {
+        const act = b.dataset.surface === uiSettings.surface;
+        b.classList.toggle('accent-bg', act);
+        b.classList.toggle('text-white', act);
+        b.classList.toggle('bg-[#0b0b0f]', !act);
+        b.classList.toggle('text-zinc-300', !act);
+      });
+
+      document.getElementById('blurRangeInput').value = uiSettings.blur;
+      document.getElementById('opacityRangeInput').value = uiSettings.opacity;
+      document.getElementById('blurValLabel').textContent = `${uiSettings.blur}px`;
+      document.getElementById('opacityValLabel').textContent = `${uiSettings.opacity}%`;
+      document.getElementById('prefAutoDownload').checked = uiSettings.autoDownload;
+      document.getElementById('prefShutterFlash').checked = uiSettings.shutterFlash;
+      document.getElementById('prefAuthorName').value = uiSettings.authorName;
+    }
+
+    function setAccentTheme(key) {
+      uiSettings.accent = key;
+      applyVisualSettings();
+      saveSettingsState();
+    }
+
+    function setSurfaceMode(mode) {
+      uiSettings.surface = mode;
+      applyVisualSettings();
+      saveSettingsState();
+    }
+
+    function updateGlassSliders() {
+      uiSettings.blur = Number(document.getElementById('blurRangeInput').value);
+      uiSettings.opacity = Number(document.getElementById('opacityRangeInput').value);
+      applyVisualSettings();
+      saveSettingsState();
+    }
+
+    function saveSettingsState() {
+      uiSettings.autoDownload = document.getElementById('prefAutoDownload').checked;
+      uiSettings.shutterFlash = document.getElementById('prefShutterFlash').checked;
+      uiSettings.authorName = document.getElementById('prefAuthorName').value.trim() || 'Aditya Singh';
+
+      const scanSel = document.getElementById('prefScanFilterSelect');
+      const pageSel = document.getElementById('prefPageSizeSelect');
+      const qualSel = document.getElementById('prefExportQualSelect');
+      const ocrSel = document.getElementById('prefOcrLangSelect');
+
+      if (scanSel) uiSettings.scanFilter = scanSel.getGlassValue();
+      if (pageSel) uiSettings.pageSize = pageSel.getGlassValue();
+      if (qualSel) uiSettings.exportQual = qualSel.getGlassValue();
+      if (ocrSel) uiSettings.ocrLang = ocrSel.getGlassValue();
+
+      try { localStorage.setItem('pdfcraft_settings_v3', JSON.stringify(uiSettings)); } catch (e) {}
+    }
+
+    function loadSettingsState() {
+      try {
+        const raw = localStorage.getItem('pdfcraft_settings_v3');
+        if (raw) uiSettings = { ...DEFAULT_UI_SETTINGS, ...JSON.parse(raw) };
+      } catch (e) {}
+      applyVisualSettings();
+    }
+
+    function resetDefaultSettings() {
+      uiSettings = { ...DEFAULT_UI_SETTINGS };
+      applyVisualSettings();
+      if (document.getElementById('prefScanFilterSelect')) document.getElementById('prefScanFilterSelect').setGlassValue(uiSettings.scanFilter);
+      if (document.getElementById('prefPageSizeSelect')) document.getElementById('prefPageSizeSelect').setGlassValue(uiSettings.pageSize);
+      if (document.getElementById('prefExportQualSelect')) document.getElementById('prefExportQualSelect').setGlassValue(uiSettings.exportQual);
+      if (document.getElementById('prefOcrLangSelect')) document.getElementById('prefOcrLangSelect').setGlassValue(uiSettings.ocrLang);
+      saveSettingsState();
+      showToast('Theme & defaults restored!', 'success');
+    }
+
+    // ==================== INDEXEDDB VAULT + NATIVE ANDROID DOWNLOADS SAVER ====================
+    const DB_NAME = 'PDFCraftDB';
+    const STORE_NAME = 'documents';
+    let vaultDocs = [];
+    let homeSortMode = 'newest';
+    const thumbCache = new Map();
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function savePdfToVault(name, uint8Bytes, autoDownloadOverride = null) {
+      const pdfDoc = await PDFDocument.load(uint8Bytes, { ignoreEncryption: true });
+      const pageCount = pdfDoc.getPageCount();
+      const cleanName = name.endsWith('.pdf') ? name : `${name}.pdf`;
+
+      const db = await openDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).add({
+          name: cleanName,
+          bytes: uint8Bytes,
+          pages: pageCount,
+          size: uint8Bytes.byteLength,
+          createdAt: Date.now()
+        });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+
+      const shouldDownload = autoDownloadOverride !== null
+        ? autoDownloadOverride
+        : document.getElementById('prefAutoDownload').checked;
+
+      if (shouldDownload) {
+        await triggerDownloadBytes(cleanName, uint8Bytes, 'application/pdf');
+      }
+
+      await refreshHomeVault();
+    }
+
+    async function triggerDownloadBytes(filename, bytes, mime) {
+      const blob = new Blob([bytes], { type: mime });
+      const isNative = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+
+      if (isNative && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
+        try {
+          const { Filesystem } = window.Capacitor.Plugins;
+          if (Filesystem.requestPermissions) {
+            await Filesystem.requestPermissions();
+          }
+          const base64Data = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(String(reader.result).split(',')[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          });
+          await Filesystem.writeFile({
+            path: `Download/${filename}`,
+            data: base64Data,
+            directory: 'EXTERNAL_STORAGE',
+            recursive: true
+          });
+          showToast(`Saved to Downloads/${filename}`, 'success');
+          return;
+        } catch (err) {
+          console.warn('Native Download fallback:', err);
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    async function handleImportPdfsToHome(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      let count = 0;
+      for (const f of files) {
+        try {
+          const bytes = new Uint8Array(await f.arrayBuffer());
+          await savePdfToVault(f.name, bytes, false);
+          count++;
+        } catch (err) {
+          showToast(`Could not load ${f.name}`, 'error');
+        }
+      }
+      e.target.value = '';
+      if (count > 0) {
+        showToast(`Imported ${count} PDF${count > 1 ? 's' : ''} to Home Vault!`, 'success');
+        switchPanel('home');
+      }
+    }
+
+    async function refreshHomeVault() {
+      const db = await openDB();
+      vaultDocs = await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+
+      const totalPages = vaultDocs.reduce((acc, d) => acc + (d.pages || 0), 0);
+      const totalBytes = vaultDocs.reduce((acc, d) => acc + (d.size || 0), 0);
+      document.getElementById('statTotalFiles').textContent = vaultDocs.length;
+      document.getElementById('statTotalPages').textContent = totalPages;
+      document.getElementById('statTotalSize').textContent = formatSize(totalBytes);
+
+      renderHomeVault();
+    }
+
+    function renderHomeVault() {
+      const listEl = document.getElementById('homePdfList');
+      const query = (document.getElementById('homeSearchInput').value || '').toLowerCase().trim();
+
+      let filtered = vaultDocs.filter(d => d.name.toLowerCase().includes(query));
+      filtered.sort((a, b) => {
+        if (homeSortMode === 'oldest') return a.createdAt - b.createdAt;
+        if (homeSortMode === 'largest') return b.size - a.size;
+        if (homeSortMode === 'name') return a.name.localeCompare(b.name);
+        return b.createdAt - a.createdAt;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="col-span-full glass-card rounded-2xl p-8 text-center space-y-2">
+            <i data-lucide="folder-open" class="w-8 h-8 text-zinc-500 mx-auto"></i>
+            <p class="text-sm font-bold text-zinc-300">No PDFs found</p>
+            <p class="text-xs text-zinc-500">Tap "Import PDF" or "+ New PDF" above to add documents to your Vault.</p>
+          </div>
+        `;
+        safeRefreshIcons();
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(doc => {
+        const dateStr = new Date(doc.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const safeTitle = doc.name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `
+          <div class="glass-card rounded-2xl p-3.5 flex flex-col justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-11 h-12 rounded-xl accent-bg/15 border border-white/10 flex flex-col items-center justify-center shrink-0">
+                <span class="text-[10px] font-extrabold accent-text">PDF</span>
+                <span class="text-[10px] text-zinc-400 font-mono">${doc.pages}p</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <h3 class="text-xs font-extrabold text-white truncate" title="${safeTitle}">${safeTitle}</h3>
+                  <button type="button" onclick="promptRenameVaultDoc(${doc.id})" class="text-zinc-500 hover:text-white shrink-0 p-0.5" title="Rename PDF">
+                    <i data-lucide="pencil" class="w-3 h-3"></i>
+                  </button>
+                </div>
+                <p class="text-[11px] text-zinc-400 mt-0.5">${doc.pages} page${doc.pages > 1 ? 's' : ''} • ${formatSize(doc.size)}</p>
+                <p class="text-[10px] text-zinc-500 mt-0.5">${dateStr}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 pt-1 border-t border-white/10">
+              <button type="button" onclick="openPdfPreview(${doc.id})" class="py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-white flex items-center justify-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5 accent-text"></i><span>View</span>
+              </button>
+
+              <button type="button" onclick="toggleSendToToolMenu(event, ${doc.id})" class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-white flex items-center justify-center gap-1">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5 accent-text"></i><span>Tool</span>
+              </button>
+
+              <button type="button" onclick="downloadVaultDoc(${doc.id})" class="py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-white flex items-center justify-center gap-1">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i><span>Save</span>
+              </button>
+
+              <button type="button" onclick="deleteVaultDoc(${doc.id})" class="py-2 rounded-xl bg-white/5 hover:bg-red-950/60 text-[11px] font-semibold text-red-400 flex items-center justify-center gap-1">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Del</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      safeRefreshIcons();
+    }
+
+    async function openPdfPreview(id) {
+      const doc = vaultDocs.find(d => d.id === id);
+      if (!doc) return;
+      document.getElementById('previewModalTitle').textContent = doc.name;
+      document.getElementById('previewModalMeta').textContent = `${doc.pages} pages • ${formatSize(doc.size)}`;
+      const container = document.getElementById('previewPagesContainer');
+      container.innerHTML = `<p class="text-xs text-zinc-400 text-center py-8">Rendering high-clarity pages...</p>`;
+      document.getElementById('previewModal').classList.remove('hidden');
+
+      try {
+        const pdf = await pdfjsLib.getDocument({ data: doc.bytes.slice(0) }).promise;
+        container.innerHTML = '';
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const vp = page.getViewport({ scale: 1.4 });
+          const canvas = document.createElement('canvas');
+          canvas.width = vp.width;
+          canvas.height = vp.height;
+          canvas.className = 'w-full h-auto rounded-2xl shadow-2xl bg-white';
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+          const wrap = document.createElement('div');
+          wrap.className = 'space-y-1.5';
+          wrap.innerHTML = `<span class="text-[11px] font-bold text-zinc-400">Page ${p} of ${pdf.numPages}</span>`;
+          wrap.appendChild(canvas);
+          container.appendChild(wrap);
+        }
+      } catch (err) {
+        container.innerHTML = `<p class="text-xs text-red-400 text-center py-8">Unable to preview PDF: ${err.message}</p>`;
+      }
+    }
+
+    function closePreviewModal() {
+      document.getElementById('previewModal').classList.add('hidden');
+      document.getElementById('previewPagesContainer').innerHTML = '';
+    }
+
+    async function downloadVaultDoc(id) {
+      const doc = vaultDocs.find(d => d.id === id);
+      if (!doc) return;
+      await triggerDownloadBytes(doc.name, doc.bytes, 'application/pdf');
+      showToast(`Saved ${doc.name} to Downloads`, 'success');
+    }
+
+    async function deleteVaultDoc(id) {
+      const db = await openDB();
+      await new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+      });
+      await refreshHomeVault();
+      showToast('Removed document from Vault', 'info');
+    }
+
+    async function clearAllVaultData() {
+      const modal = document.getElementById('toolModal');
+      document.getElementById('modalToolTitle').textContent = 'Clear All Vault Documents?';
+      document.getElementById('modalToolDesc').textContent = 'This permanently deletes all saved PDFs in local storage.';
+      document.getElementById('modalToolIconWrap').innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4"></i>`;
+      document.getElementById('modalBody').innerHTML = `
+        <p class="text-xs text-zinc-300 leading-relaxed">Are you sure you want to wipe all <strong class="text-white">${vaultDocs.length}</strong> saved PDF document(s) from your offline Vault? This action cannot be undone.</p>
+      `;
+      const execBtn = document.getElementById('modalExecuteBtn');
+      execBtn.classList.remove('hidden');
+      execBtn.innerHTML = `<span>Yes, Delete All</span>`;
+      execBtn.onclick = async () => {
+        const db = await openDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).clear();
+          tx.oncomplete = () => resolve();
+        });
+        execBtn.onclick = executeActiveTool;
+        closeToolModal();
+        await refreshHomeVault();
+        showToast('Vault cleared!', 'success');
+      };
+      modal.classList.remove('hidden');
+      safeRefreshIcons();
+    }
+
+    async function promptRenameVaultDoc(id) {
+      const doc = vaultDocs.find(d => d.id === id);
+      if (!doc) return;
+      const base = doc.name.replace(/\.pdf$/i, '');
+      const modal = document.getElementById('toolModal');
+      document.getElementById('modalToolTitle').textContent = 'Rename Document';
+      document.getElementById('modalToolDesc').textContent = 'Update file name in Home Vault';
+      document.getElementById('modalToolIconWrap').innerHTML = `<i data-lucide="pencil" class="w-4 h-4"></i>`;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="space-y-2">
+          <label class="text-xs font-bold text-zinc-300 block">New File Name</label>
+          <input id="renameInputField" type="text" value="${base.replace(/"/g, '&quot;')}" class="w-full h-11 px-3.5 rounded-xl bg-black border border-white/15 text-xs text-white outline-none focus:border-white/35" />
+        </div>
+      `;
+      const execBtn = document.getElementById('modalExecuteBtn');
+      execBtn.classList.remove('hidden');
+      execBtn.innerHTML = `<span>Save Name</span>`;
+      execBtn.onclick = async () => {
+        const val = (document.getElementById('renameInputField').value || '').trim();
+        if (!val) return showToast('Enter a valid file name', 'error');
+        const newName = val.endsWith('.pdf') ? val : `${val}.pdf`;
+        const db = await openDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          doc.name = newName;
+          tx.objectStore(STORE_NAME).put(doc);
+          tx.oncomplete = () => resolve();
+        });
+        execBtn.onclick = executeActiveTool;
+        closeToolModal();
+        await refreshHomeVault();
+        showToast('Document renamed!', 'success');
+      };
+      modal.classList.remove('hidden');
+      safeRefreshIcons();
+    }
+
+    // ==================== UNCLIPPED HOME CARD "TOOL" MODAL (SHOWS ALL 20 TOOLS) ====================
+    function toggleSendToToolMenu(e, docId) {
+      e.stopPropagation();
+      const doc = vaultDocs.find(d => d.id === docId);
+      if (!doc) return;
+
+      const modal = document.getElementById('toolModal');
+      document.getElementById('modalToolTitle').textContent = 'All 20 Tools — Choose Action';
+      document.getElementById('modalToolDesc').textContent = doc.name;
+      document.getElementById('modalToolIconWrap').innerHTML = `<i data-lucide="wand-2" class="w-4 h-4"></i>`;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          ${TOOLS_CATALOG.map(t => `
+            <button type="button" onclick="sendVaultDocToTool(${doc.id}, '${t.id}')" class="p-3 rounded-xl bg-black/80 hover:bg-white/10 border border-white/10 hover:border-white/25 flex items-center gap-2.5 text-left transition">
+              <div class="w-8 h-8 rounded-lg accent-bg/15 border border-white/10 flex items-center justify-center accent-text shrink-0">
+                <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-bold text-white leading-tight">${t.name}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      const execBtn = document.getElementById('modalExecuteBtn');
+      execBtn.classList.add('hidden');
+
+      modal.classList.remove('hidden');
+      safeRefreshIcons();
+    }
+
+    // ==================== DOCUMENT SCANNER ENGINE ====================
+    let scannerStream = null;
+    let cameraFacingMode = 'environment';
+    let currentScanFilter = 'magic';
+    let scannedImages = [];
+
+    function setScanFilter(filter) {
+      currentScanFilter = filter;
+      const video = document.getElementById('scannerVideo');
+      video.classList.remove('cam-filter-magic', 'cam-filter-bw', 'cam-filter-grayscale', 'cam-filter-original');
+      video.classList.add(`cam-filter-${filter}`);
+
+      const labels = { magic: 'Magic Color', bw: 'B&W Scan', grayscale: 'Grayscale', original: 'Original' };
+      document.getElementById('liveFilterBadge').textContent = labels[filter] || 'Magic Color';
+
+      document.querySelectorAll('.scan-filter-btn').forEach(btn => {
+        const isAct = btn.dataset.filter === filter;
+        btn.classList.toggle('accent-bg', isAct);
+        btn.classList.toggle('text-white', isAct);
+        btn.classList.toggle('bg-[#13131a]', !isAct);
+        btn.classList.toggle('text-zinc-400', !isAct);
+      });
+    }
+
+    async function startScannerCamera() {
+      try {
+        stopScannerCamera(false);
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: cameraFacingMode }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+          audio: false
+        });
+        scannerStream = stream;
+        const video = document.getElementById('scannerVideo');
+        video.srcObject = stream;
+        video.classList.remove('hidden');
+        document.getElementById('scannerPlaceholder').classList.add('hidden');
+        document.getElementById('liveCamHud').classList.remove('hidden');
+        document.getElementById('camFlipBtn').classList.remove('hidden');
+        document.getElementById('camToggleLabel').textContent = 'Stop Camera';
+      } catch (err) {
+        showToast('Camera unavailable or permission denied — use Gallery upload', 'error');
+      }
+    }
+
+    function stopScannerCamera(resetUi = true) {
+      if (scannerStream) {
+        scannerStream.getTracks().forEach(t => t.stop());
+        scannerStream = null;
+      }
+      if (resetUi) {
+        const video = document.getElementById('scannerVideo');
+        video.srcObject = null;
+        video.classList.add('hidden');
+        document.getElementById('scannerPlaceholder').classList.remove('hidden');
+        document.getElementById('liveCamHud').classList.add('hidden');
+        document.getElementById('camFlipBtn').classList.add('hidden');
+        document.getElementById('camToggleLabel').textContent = 'Start Camera';
+      }
+    }
+
+    function toggleScannerCamera() {
+      if (scannerStream) stopScannerCamera(true);
+      else startScannerCamera();
+    }
+
+    function flipScannerCamera() {
+      cameraFacingMode = cameraFacingMode === 'environment' ? 'user' : 'environment';
+      startScannerCamera();
+    }
+
+    function applyFilterToCanvas(canvas, filter) {
+      if (filter === 'original') return;
+      const ctx = canvas.getContext('2d');
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        let r = d[i], g = d[i + 1], b = d[i + 2];
+        if (filter === 'magic') {
+          r = Math.min(255, Math.max(0, (r - 128) * 1.24 + 136));
+          g = Math.min(255, Math.max(0, (g - 128) * 1.24 + 136));
+          b = Math.min(255, Math.max(0, (b - 128) * 1.24 + 136));
+        } else if (filter === 'bw') {
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const v = lum > 138 ? 255 : 0;
+          r = g = b = v;
+        } else if (filter === 'grayscale') {
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          r = g = b = lum;
+        }
+        d[i] = r; d[i + 1] = g; d[i + 2] = b;
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function captureScannerFrame() {
+      const video = document.getElementById('scannerVideo');
+      if (!scannerStream || !video.videoWidth) {
+        showToast('Start the camera first or add images from Gallery', 'error');
+        return;
+      }
+      if (uiSettings.shutterFlash) {
+        const flash = document.getElementById('shutterFlashOverlay');
+        flash.classList.remove('shutter-flash-active');
+        void flash.offsetWidth;
+        flash.classList.add('shutter-flash-active');
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      applyFilterToCanvas(canvas, currentScanFilter);
+      scannedImages.push(canvas.toDataURL('image/jpeg', 0.9));
+      renderScannedPages();
+      showToast(`Captured page #${scannedImages.length}`, 'success');
+    }
+
+    async function handleScannerGalleryUpload(e) {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        const img = await loadImageFromFile(f);
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        canvas.getContext('2d').drawImage(img, 0, 0);
+        applyFilterToCanvas(canvas, currentScanFilter);
+        scannedImages.push(canvas.toDataURL('image/jpeg', 0.9));
+      }
+      e.target.value = '';
+      renderScannedPages();
+      if (files.length) showToast(`Added ${files.length} scan page(s)`, 'success');
+    }
+
+    function renderScannedPages() {
+      const strip = document.getElementById('scannedPagesStrip');
+      const count = scannedImages.length;
+      document.getElementById('scanCountLabel').textContent = count;
+      const badge = document.getElementById('fabScanBadge');
+      badge.textContent = count;
+      badge.classList.toggle('hidden', count === 0);
+
+      strip.innerHTML = scannedImages.map((src, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-white/15 bg-black aspect-[3/4]">
+          <img src="${src}" class="w-full h-full object-cover" />
+          <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-bold text-white">#${idx + 1}</span>
+          <button type="button" onclick="removeScannedPage(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded bg-red-600 text-white text-xs font-bold">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function removeScannedPage(idx) {
+      scannedImages.splice(idx, 1);
+      renderScannedPages();
+    }
+
+    async function saveScannedPagesToPdf() {
+      if (!scannedImages.length) return showToast('Capture or add at least 1 page first', 'error');
+      const pdfDoc = await PDFDocument.create();
+      for (const dataUrl of scannedImages) {
+        const jpgBytes = await fetch(dataUrl).then(r => r.arrayBuffer());
+        const jpg = await pdfDoc.embedJpg(jpgBytes);
+        const page = pdfDoc.addPage([jpg.width, jpg.height]);
+        page.drawImage(jpg, { x: 0, y: 0, width: jpg.width, height: jpg.height });
+      }
+      const pdfBytes = await pdfDoc.save();
+      await savePdfToVault(`Scan_${new Date().toISOString().slice(0, 10)}_${Date.now().toString().slice(-4)}.pdf`, pdfBytes);
+      scannedImages = [];
+      renderScannedPages();
+      showToast('Scanned PDF saved to Downloads & Home!', 'success');
+      switchPanel('home');
+    }
+
+    // ==================== ALL 20 HARDENED PDF TOOLS ENGINE ====================
+    const TOOLS_CATALOG = [
+      { id: 'merge', name: 'Merge PDF', cat: 'organize', icon: 'layers', desc: 'Combine multiple PDFs with drag/button reorder' },
+      { id: 'split', name: 'Split PDF', cat: 'organize', icon: 'scissors', desc: 'Split into ranges or every N pages' },
+      { id: 'extract', name: 'Extract Pages', cat: 'organize', icon: 'file-output', desc: 'Tap visual thumbnails to extract selected pages' },
+      { id: 'delete', name: 'Delete Pages', cat: 'organize', icon: 'file-minus', desc: 'Tap pages to remove with remaining-page guard' },
+      { id: 'rotate', name: 'Rotate Pages', cat: 'organize', icon: 'rotate-cw', desc: 'Live thumbnail preview + individual & bulk rotation' },
+      { id: 'reorder', name: 'Reorder Pages', cat: 'organize', icon: 'arrow-left-right', desc: 'Move pages left/right or reverse entire order' },
+      { id: 'duplicate', name: 'Duplicate Pages', cat: 'organize', icon: 'copy-plus', desc: 'Clone specific pages multiple times inside a PDF' },
+      { id: 'img2pdf', name: 'Images to PDF', cat: 'convert', icon: 'image', desc: 'Convert & arrange JPG/PNG photos into a PDF' },
+      { id: 'pdf2img', name: 'PDF to Images', cat: 'convert', icon: 'images', desc: 'Render PDF pages as crisp PNG/JPG downloads' },
+      { id: 'text2pdf', name: 'Text to PDF', cat: 'convert', icon: 'file-text', desc: 'Create formatted PDFs from plain text & notes' },
+      { id: 'html2pdf', name: 'HTML / Markdown to PDF', cat: 'convert', icon: 'code', desc: 'Convert clean HTML/Markdown text into PDF' },
+      { id: 'grayscale', name: 'Grayscale Print PDF', cat: 'convert', icon: 'contrast', desc: 'Convert color pages into print-ready grayscale' },
+      { id: 'watermark', name: 'Watermark PDF', cat: 'edit', icon: 'stamp', desc: 'Live preview diagonal/horizontal text stamp' },
+      { id: 'sign', name: 'Sign PDF', cat: 'edit', icon: 'pen-tool', desc: 'Draw signature or type cursive signature on pages' },
+      { id: 'stamp', name: 'Approval Stamp', cat: 'edit', icon: 'badge-check', desc: 'Stamp APPROVED, PAID, VERIFIED, DRAFT badges' },
+      { id: 'pagenums', name: 'Add Page Numbers', cat: 'edit', icon: 'hash', desc: 'Number pages at top or bottom corners/center' },
+      { id: 'crop', name: 'Crop / Margins', cat: 'edit', icon: 'crop', desc: 'Trim or add uniform margins around PDF pages' },
+      { id: 'compress', name: 'Compress / Optimize', cat: 'inspect', icon: 'minimize-2', desc: 'Smart raster re-encode or lossless stream optimize' },
+      { id: 'flatten', name: 'Flatten & Lock PDF', cat: 'inspect', icon: 'lock', desc: 'Rasterize layers into tamper-resistant static pages' },
+      { id: 'inspector', name: 'PDF Inspector & Meta', cat: 'inspect', icon: 'info', desc: 'Inspect dimensions/pages & edit PDF metadata' }
+    ];
+
+    let activeToolCat = 'all';
+    let activeTool = null;
+    let toolState = {};
+
+    function setToolCategory(cat) {
+      activeToolCat = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const isAct = btn.dataset.cat === cat;
+        btn.classList.toggle('accent-bg', isAct);
+        btn.classList.toggle('text-white', isAct);
+        btn.classList.toggle('bg-[#0b0b0f]', !isAct);
+        btn.classList.toggle('text-zinc-400', !isAct);
+      });
+      renderToolsGrid();
+    }
+
+    function renderToolsGrid() {
+      const grid = document.getElementById('toolsGrid');
+      const query = (document.getElementById('toolsSearchInput').value || '').toLowerCase().trim();
+      const items = TOOLS_CATALOG.filter(t => {
+        const matchCat = activeToolCat === 'all' || t.cat === activeToolCat;
+        const matchText = !query || t.name.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      grid.innerHTML = items.map(t => `
+        <button type="button" onclick="openToolModal('${t.id}')" class="glass-card glass-card-interactive rounded-2xl p-3.5 text-left flex flex-col justify-between gap-3 hover:border-white/25">
+          <div class="w-10 h-10 rounded-xl accent-bg/15 border border-white/10 flex items-center justify-center accent-text">
+            <i data-lucide="${t.icon}" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-xs font-extrabold text-white leading-snug">${t.name}</h3>
+            <p class="text-[11px] text-zinc-400 mt-1 line-clamp-2 leading-relaxed">${t.desc}</p>
+          </div>
+        </button>
+      `).join('');
+      safeRefreshIcons();
+    }
+
+    async function renderThumbnailsFromBytes(bytes, scale = 0.35) {
+      const head = bytes[0] || 0;
+      const mid = bytes[Math.floor(bytes.byteLength / 2)] || 0;
+      const tail = bytes[bytes.byteLength - 1] || 0;
+      const key = `${bytes.byteLength}_${head}_${mid}_${tail}_${scale}`;
+      if (thumbCache.has(key)) return thumbCache.get(key);
+
+      const pdf = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+      const thumbs = [];
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const vp = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        thumbs.push(canvas.toDataURL('image/jpeg', 0.78));
+      }
+      thumbCache.set(key, thumbs);
+      return thumbs;
+    }
+
+    function sendVaultDocToTool(docId, toolId) {
+      const doc = vaultDocs.find(d => d.id === docId);
+      if (!doc) return;
+      openToolModal(toolId, { name: doc.name, bytes: doc.bytes, pages: doc.pages });
+    }
+
+    async function openToolModal(toolId, preloadedDoc = null) {
+      const tool = TOOLS_CATALOG.find(t => t.id === toolId);
+      if (!tool) return;
+      activeTool = tool;
+      toolState = { bytes: null, filename: 'document.pdf', files: [], thumbs: [], rotations: [], selected: new Set(), order: [] };
+
+      document.getElementById('modalToolTitle').textContent = tool.name;
+      document.getElementById('modalToolDesc').textContent = tool.desc;
+      document.getElementById('modalToolIconWrap').innerHTML = `<i data-lucide="${tool.icon}" class="w-4 h-4"></i>`;
+
+      const execBtn = document.getElementById('modalExecuteBtn');
+      execBtn.classList.remove('hidden');
+      execBtn.onclick = executeActiveTool;
+      execBtn.innerHTML = `<span>Process &amp; Save PDF</span>`;
+
+      const body = document.getElementById('modalBody');
+      body.innerHTML = '';
+
+      if (toolId === 'text2pdf' || toolId === 'html2pdf') {
+        buildCreatorToolUi(body, toolId);
+      } else if (toolId === 'merge') {
+        buildMultiPdfMergeUi(body);
+        if (preloadedDoc) {
+          toolState.files.push({ name: preloadedDoc.name, bytes: preloadedDoc.bytes, pages: preloadedDoc.pages || 1 });
+          renderMergeQueue();
+        }
+      } else if (toolId === 'img2pdf') {
+        buildImagesToPdfUi(body);
+      } else {
+        buildSinglePdfToolUi(body, toolId);
+        if (preloadedDoc) {
+          await loadSinglePdfIntoTool(preloadedDoc.name, preloadedDoc.bytes);
+        }
+      }
+
+      document.getElementById('toolModal').classList.remove('hidden');
+      safeRefreshIcons();
+    }
+
+    function closeToolModal() {
+      document.getElementById('toolModal').classList.add('hidden');
+      activeTool = null;
+    }
+
+    function buildSinglePdfToolUi(container, toolId) {
+      const vaultOptions = vaultDocs.map(d => ({ value: String(d.id), label: `${d.name} (${d.pages}p)` }));
+      container.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <label class="border border-dashed border-white/20 hover:border-white/40 rounded-2xl p-3.5 text-center cursor-pointer bg-black/60 flex flex-col items-center justify-center gap-1">
+            <i data-lucide="file-up" class="w-5 h-5 accent-text"></i>
+            <span id="singlePdfFileLabel" class="text-xs font-bold text-white">Choose PDF from Device</span>
+            <input type="file" accept="application/pdf" class="hidden" onchange="handleSingleToolFileInput(event)" />
+          </label>
+          <div class="p-3 rounded-2xl bg-black/60 border border-white/10 flex flex-col justify-center gap-1.5">
+            <span class="text-[11px] font-semibold text-zinc-400">Or Pick from Home Vault:</span>
+            <div id="toolVaultPickerSlot"></div>
+          </div>
+        </div>
+        <div id="toolWorkspaceArea" class="space-y-4">
+          <p class="text-xs text-zinc-500 text-center py-6">Select a PDF above to load interactive workspace controls.</p>
+        </div>
+      `;
+
+      const slot = document.getElementById('toolVaultPickerSlot');
+      if (vaultOptions.length > 0) {
+        const sel = createGlassSelect({
+          options: [{ value: '', label: 'Select saved PDF...' }, ...vaultOptions],
+          value: '',
+          onChange: async (val) => {
+            const doc = vaultDocs.find(d => String(d.id) === String(val));
+            if (doc) await loadSinglePdfIntoTool(doc.name, doc.bytes);
+          }
+        });
+        slot.appendChild(sel);
+      } else {
+        slot.innerHTML = `<span class="text-[11px] text-zinc-500">No PDFs in Vault yet</span>`;
+      }
+    }
+
+    async function handleSingleToolFileInput(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      await loadSinglePdfIntoTool(f.name, bytes);
+    }
+
+    async function loadSinglePdfIntoTool(filename, bytes) {
+      toolState.filename = filename;
+      toolState.bytes = bytes;
+      document.getElementById('singlePdfFileLabel').textContent = filename;
+
+      const ws = document.getElementById('toolWorkspaceArea');
+      ws.innerHTML = `<p class="text-xs text-zinc-400 text-center py-6">Loading visual page workspace...</p>`;
+
+      const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+      const pageCount = pdfDoc.getPageCount();
+      toolState.pageCount = pageCount;
+      toolState.rotations = new Array(pageCount).fill(0);
+      toolState.selected = new Set();
+      toolState.order = Array.from({ length: pageCount }, (_, i) => i);
+
+      const visualTools = ['rotate', 'split', 'extract', 'delete', 'reorder', 'duplicate'];
+      if (visualTools.includes(activeTool.id)) {
+        toolState.thumbs = await renderThumbnailsFromBytes(bytes, 0.32);
+      }
+
+      if (activeTool.id === 'rotate') renderRotateWorkspace(ws);
+      else if (activeTool.id === 'split') renderSplitWorkspace(ws);
+      else if (activeTool.id === 'extract' || activeTool.id === 'delete') renderSelectPagesWorkspace(ws, activeTool.id);
+      else if (activeTool.id === 'reorder') renderReorderWorkspace(ws);
+      else if (activeTool.id === 'duplicate') renderDuplicateWorkspace(ws);
+      else if (activeTool.id === 'watermark') renderWatermarkWorkspace(ws);
+      else if (activeTool.id === 'sign') renderSignWorkspace(ws);
+      else if (activeTool.id === 'stamp') renderStampWorkspace(ws);
+      else if (activeTool.id === 'pagenums') renderPageNumbersWorkspace(ws);
+      else if (activeTool.id === 'crop') renderCropWorkspace(ws);
+      else if (activeTool.id === 'compress') renderCompressWorkspace(ws);
+      else if (activeTool.id === 'grayscale') renderGrayscaleWorkspace(ws);
+      else if (activeTool.id === 'flatten') renderFlattenWorkspace(ws);
+      else if (activeTool.id === 'pdf2img') renderPdfToImgWorkspace(ws);
+      else if (activeTool.id === 'inspector') renderInspectorWorkspace(ws, pdfDoc);
+
+      safeRefreshIcons();
+    }
+
+    function renderRotateWorkspace(ws) {
+      ws.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-black/70 border border-white/10">
+          <span class="text-xs font-bold text-zinc-300">Tap any page or rotate all:</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="bulkRotatePages(-90)" class="px-2.5 py-1.5 rounded-xl bg-[#13131a] hover:bg-zinc-800 border border-white/10 text-xs font-bold text-white">↺ -90°</button>
+            <button type="button" onclick="bulkRotatePages(90)" class="px-2.5 py-1.5 rounded-xl bg-[#13131a] hover:bg-zinc-800 border border-white/10 text-xs font-bold text-white">↻ +90°</button>
+            <button type="button" onclick="bulkRotatePages(180)" class="px-2.5 py-1.5 rounded-xl bg-[#13131a] hover:bg-zinc-800 border border-white/10 text-xs font-bold text-white">⇅ 180°</button>
+            <button type="button" onclick="resetPageRotations()" class="px-2.5 py-1.5 rounded-xl bg-red-950/60 border border-red-500/30 text-xs font-bold text-red-300">Reset</button>
+          </div>
+        </div>
+        <div id="rotateThumbsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      `;
+      updateRotateGrid();
+    }
+
+    function updateRotateGrid() {
+      const grid = document.getElementById('rotateThumbsGrid');
+      if (!grid) return;
+      grid.innerHTML = toolState.thumbs.map((src, idx) => {
+        const deg = toolState.rotations[idx] || 0;
+        return `
+          <button type="button" onclick="rotateSinglePage(${idx})" class="p-2.5 rounded-2xl bg-black/80 border ${deg !== 0 ? 'accent-border' : 'border-white/10'} flex flex-col items-center gap-2 hover:border-white/30 transition">
+            <div class="w-full aspect-[3/4] flex items-center justify-center overflow-hidden bg-zinc-900/60 rounded-xl p-2">
+              <img src="${src}" style="transform: rotate(${deg}deg);" class="max-w-full max-h-full object-contain rounded shadow transition-transform duration-200" />
+            </div>
+            <div class="w-full flex items-center justify-between text-[11px]">
+              <span class="font-bold text-zinc-300">Page ${idx + 1}</span>
+              <span class="font-mono font-bold ${deg !== 0 ? 'accent-text' : 'text-zinc-500'}">${deg}°</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function rotateSinglePage(idx) { toolState.rotations[idx] = (toolState.rotations[idx] + 90) % 360; updateRotateGrid(); }
+    function bulkRotatePages(delta) { toolState.rotations = toolState.rotations.map(r => (r + delta + 360) % 360); updateRotateGrid(); }
+    function resetPageRotations() { toolState.rotations.fill(0); updateRotateGrid(); }
+
+    function renderSplitWorkspace(ws) {
+      ws.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-black/70 border border-white/10 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Split Mode</label>
+              <div id="splitModeSelectSlot"></div>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Page Range or Interval (Total: ${toolState.pageCount}p)</label>
+              <input id="splitRangeInput" type="text" value="1-${Math.max(1, Math.ceil(toolState.pageCount / 2))}" placeholder="e.g. 1-3 or 2" class="w-full h-[42px] px-3 rounded-xl bg-[#13131a] border border-white/10 text-xs text-white outline-none" />
+            </div>
+          </div>
+          <p class="text-[11px] text-zinc-400">Range mode exports the specified pages (e.g. <span class="text-white font-mono">1-3, 5</span>). Interval mode splits every N pages into separate Vault PDFs.</p>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+          ${toolState.thumbs.map((src, i) => `
+            <div class="p-2 rounded-xl bg-black/70 border border-white/10 text-center space-y-1">
+              <img src="${src}" class="w-full aspect-[3/4] object-contain rounded bg-white" />
+              <span class="text-[10px] font-bold text-zinc-400 block">Page ${i + 1}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('splitModeSelectSlot').appendChild(createGlassSelect({
+        id: 'splitModeSelect',
+        options: [
+          { value: 'range', label: 'Extract Page Range' },
+          { value: 'every', label: 'Split Every N Pages' }
+        ],
+        value: 'range'
+      }));
+    }
+
+    function renderSelectPagesWorkspace(ws, mode) {
+      const label = mode === 'delete' ? 'Tap pages to mark for DELETION:' : 'Tap pages to EXTRACT into a new PDF:';
+      ws.innerHTML = `
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-black/70 border border-white/10">
+          <span class="text-xs font-bold text-zinc-300">${label}</span>
+          <span id="selectedPagesBadge" class="text-xs font-extrabold accent-text">0 selected</span>
+        </div>
+        <div id="selectPagesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      `;
+      updateSelectPagesGrid(mode);
+    }
+
+    function updateSelectPagesGrid(mode) {
+      const grid = document.getElementById('selectPagesGrid');
+      document.getElementById('selectedPagesBadge').textContent = `${toolState.selected.size} selected`;
+      grid.innerHTML = toolState.thumbs.map((src, idx) => {
+        const isSel = toolState.selected.has(idx);
+        const borderCls = isSel ? (mode === 'delete' ? 'border-red-500 bg-red-950/30' : 'accent-border bg-white/5') : 'border-white/10 bg-black/80';
+        return `
+          <button type="button" onclick="togglePageSelection(${idx}, '${mode}')" class="p-2.5 rounded-2xl border ${borderCls} flex flex-col items-center gap-1.5 transition">
+            <img src="${src}" class="w-full aspect-[3/4] object-contain rounded bg-white" />
+            <div class="w-full flex items-center justify-between text-[11px]">
+              <span class="font-bold text-zinc-200">Page ${idx + 1}</span>
+              <span class="font-bold ${isSel ? (mode === 'delete' ? 'text-red-400' : 'accent-text') : 'text-zinc-500'}">${isSel ? (mode === 'delete' ? 'DELETE' : 'KEEP') : 'Tap'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function togglePageSelection(idx, mode) {
+      if (toolState.selected.has(idx)) toolState.selected.delete(idx);
+      else toolState.selected.add(idx);
+      updateSelectPagesGrid(mode);
+    }
+
+    function renderReorderWorkspace(ws) {
+      ws.innerHTML = `
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-black/70 border border-white/10">
+          <span class="text-xs font-bold text-zinc-300">Arrange new page sequence:</span>
+          <button type="button" onclick="reversePageOrder()" class="px-3 py-1.5 rounded-xl bg-[#13131a] hover:bg-zinc-800 border border-white/10 text-xs font-bold text-white">Reverse Order</button>
+        </div>
+        <div id="reorderGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      `;
+      updateReorderGrid();
+    }
+
+    function updateReorderGrid() {
+      const grid = document.getElementById('reorderGrid');
+      grid.innerHTML = toolState.order.map((origIdx, pos) => `
+        <div class="p-2.5 rounded-2xl bg-black/80 border border-white/10 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="px-2 py-0.5 rounded accent-bg text-white font-bold">New #${pos + 1}</span>
+            <span class="text-zinc-400 font-mono">Orig #${origIdx + 1}</span>
+          </div>
+          <img src="${toolState.thumbs[origIdx]}" class="w-full aspect-[3/4] object-contain rounded bg-white" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="moveOrderPos(${pos}, -1)" ${pos === 0 ? 'disabled' : ''} class="py-1.5 rounded-lg bg-[#13131a] disabled:opacity-30 text-xs font-bold text-white">← Left</button>
+            <button type="button" onclick="moveOrderPos(${pos}, 1)" ${pos === toolState.order.length - 1 ? 'disabled' : ''} class="py-1.5 rounded-lg bg-[#13131a] disabled:opacity-30 text-xs font-bold text-white">Right →</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function moveOrderPos(pos, dir) {
+      const target = pos + dir;
+      if (target < 0 || target >= toolState.order.length) return;
+      [toolState.order[pos], toolState.order[target]] = [toolState.order[target], toolState.order[pos]];
+      updateReorderGrid();
+    }
+
+    function reversePageOrder() { toolState.order.reverse(); updateReorderGrid(); }
+
+    function renderDuplicateWorkspace(ws) {
+      ws.innerHTML = `
+        <div class="p-3 rounded-2xl bg-black/70 border border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-zinc-300">Tap pages to duplicate:</span>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] text-zinc-400">Copies each:</span>
+            <input id="dupCopiesInput" type="number" min="1" max="10" value="1" class="w-16 h-9 px-2.5 rounded-xl bg-[#13131a] border border-white/15 text-xs text-white text-center font-bold outline-none" />
+          </div>
+        </div>
+        <div id="selectPagesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        <span id="selectedPagesBadge" class="hidden"></span>
+      `;
+      updateSelectPagesGrid('extract');
+    }
+
+    function renderWatermarkWorkspace(ws) {
+      ws.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-black/70 border border-white/10">
+          <div class="space-y-2.5">
+            <div>
+              <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Watermark Text</label>
+              <input id="wmText" type="text" value="CONFIDENTIAL" oninput="drawWatermarkPreview()" class="w-full h-10 px-3 rounded-xl bg-[#13131a] border border-white/10 text-xs text-white font-bold outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Color</label>
+                <div id="wmColorSlot"></div>
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Angle</label>
+                <div id="wmAngleSlot"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+                <span>Opacity</span><span id="wmOpLabel" class="font-mono text-white">30%</span>
+              </div>
+              <input id="wmOpRange" type="range" min="10" max="90" value="30" oninput="drawWatermarkPreview()" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+                <span>Font Scale</span><span id="wmSizeLabel" class="font-mono text-white">48px</span>
+              </div>
+              <input id="wmSizeRange" type="range" min="20" max="96" value="48" oninput="drawWatermarkPreview()" class="w-full" />
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center justify-center bg-[#13131a]/60 rounded-xl p-3 border border-white/10">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-2">Live Stamp Preview</span>
+            <canvas id="wmPreviewCanvas" width="210" height="280" class="rounded-lg bg-white shadow-xl"></canvas>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('wmColorSlot').appendChild(createGlassSelect({
+        id: 'wmColorSel',
+        options: [
+          { value: 'red', label: 'Crimson Red' },
+          { value: 'gray', label: 'Slate Gray' },
+          { value: 'blue', label: 'Royal Blue' },
+          { value: 'black', label: 'Carbon Black' }
+        ],
+        value: 'red',
+        onChange: drawWatermarkPreview
+      }));
+
+      document.getElementById('wmAngleSlot').appendChild(createGlassSelect({
+        id: 'wmAngleSel',
+        options: [
+          { value: '-35', label: 'Diagonal (-35°)' },
+          { value: '0', label: 'Horizontal (0°)' },
+          { value: '35', label: 'Upward (+35°)' }
+        ],
+        value: '-35',
+        onChange: drawWatermarkPreview
+      }));
+
+      drawWatermarkPreview();
+    }
+
+    function drawWatermarkPreview() {
+      const canvas = document.getElementById('wmPreviewCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const text = document.getElementById('wmText').value || 'CONFIDENTIAL';
+      const color = document.getElementById('wmColorSel').getGlassValue();
+      const angle = Number(document.getElementById('wmAngleSel').getGlassValue());
+      const op = Number(document.getElementById('wmOpRange').value) / 100;
+      const size = Number(document.getElementById('wmSizeRange').value);
+
+      document.getElementById('wmOpLabel').textContent = `${Math.round(op * 100)}%`;
+      document.getElementById('wmSizeLabel').textContent = `${size}px`;
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#E4E4E7';
+      for (let y = 30; y < 250; y += 22) ctx.fillRect(20, y, 170, 7);
+
+      const colorHex = { red: '#E11D48', gray: '#475569', blue: '#2563EB', black: '#09090B' }[color] || '#E11D48';
+      ctx.save();
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate((angle * Math.PI) / 180);
+      ctx.globalAlpha = op;
+      ctx.fillStyle = colorHex;
+      ctx.font = `800 ${Math.round(size * 0.42)}px Inter, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 0, 0);
+      ctx.restore();
+    }
+
+    let signMode = 'draw';
+    let signInkColor = '#0F172A';
+    let isDrawingSign = false;
+
+    function renderSignWorkspace(ws) {
+      signMode = 'draw';
+      ws.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-black/70 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex gap-1.5">
+              <button type="button" id="signTabDraw" onclick="switchSignMode('draw')" class="px-3 py-1.5 rounded-xl accent-bg text-white text-xs font-bold">Draw Signature</button>
+              <button type="button" id="signTabType" onclick="switchSignMode('type')" class="px-3 py-1.5 rounded-xl bg-[#13131a] text-zinc-300 text-xs font-bold">Type Cursive</button>
+            </div>
+            <button type="button" onclick="clearSignCanvas()" class="text-xs font-semibold text-zinc-400 hover:text-white">Clear Pad</button>
+          </div>
+
+          <div id="signDrawBox" class="space-y-2">
+            <canvas id="signCanvas" width="460" height="150" class="w-full h-36 rounded-xl bg-white border border-white/20 touch-none cursor-crosshair"></canvas>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-zinc-400">Ink:</span>
+              <button type="button" onclick="setSignInk('#0F172A')" class="w-5 h-5 rounded-full bg-slate-900 border border-white/40"></button>
+              <button type="button" onclick="setSignInk('#1D4ED8')" class="w-5 h-5 rounded-full bg-blue-700 border border-white/40"></button>
+              <button type="button" onclick="setSignInk('#BE123C')" class="w-5 h-5 rounded-full bg-rose-700 border border-white/40"></button>
+            </div>
+          </div>
+
+          <div id="signTypeBox" class="hidden space-y-2">
+            <input id="signTypedInput" type="text" value="${uiSettings.authorName}" class="w-full h-11 px-3.5 rounded-xl bg-[#13131a] border border-white/10 text-sm text-white outline-none" />
+            <div class="p-3 rounded-xl bg-white text-slate-900 text-center font-cursive text-3xl font-bold" id="signTypedPreview">${uiSettings.authorName}</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Apply to Pages</label>
+              <div id="signPagesSlot"></div>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Placement</label>
+              <div id="signPosSlot"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('signPagesSlot').appendChild(createGlassSelect({
+        id: 'signPagesSel',
+        options: [
+          { value: 'last', label: 'Last Page Only' },
+          { value: 'first', label: 'First Page Only' },
+          { value: 'all', label: 'All Pages' }
+        ],
+        value: 'last'
+      }));
+
+      document.getElementById('signPosSlot').appendChild(createGlassSelect({
+        id: 'signPosSel',
+        options: [
+          { value: 'bottom-right', label: 'Bottom Right' },
+          { value: 'bottom-left', label: 'Bottom Left' },
+          { value: 'bottom-center', label: 'Bottom Center' }
+        ],
+        value: 'bottom-right'
+      }));
+
+      const typedIn = document.getElementById('signTypedInput');
+      typedIn.oninput = () => {
+        document.getElementById('signTypedPreview').textContent = typedIn.value || 'Signature';
+      };
+
+      initSignPadEvents();
+    }
+
+    function switchSignMode(mode) {
+      signMode = mode;
+      document.getElementById('signDrawBox').classList.toggle('hidden', mode !== 'draw');
+      document.getElementById('signTypeBox').classList.toggle('hidden', mode !== 'type');
+      document.getElementById('signTabDraw').className = mode === 'draw' ? 'px-3 py-1.5 rounded-xl accent-bg text-white text-xs font-bold' : 'px-3 py-1.5 rounded-xl bg-[#13131a] text-zinc-300 text-xs font-bold';
+      document.getElementById('signTabType').className = mode === 'type' ? 'px-3 py-1.5 rounded-xl accent-bg text-white text-xs font-bold' : 'px-3 py-1.5 rounded-xl bg-[#13131a] text-zinc-300 text-xs font-bold';
+    }
+
+    function setSignInk(hex) { signInkColor = hex; }
+    function clearSignCanvas() { const c = document.getElementById('signCanvas'); if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+
+    function initSignPadEvents() {
+      const canvas = document.getElementById('signCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 3.2;
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      };
+
+      const start = (e) => { e.preventDefault(); isDrawingSign = true; const p = getPos(e); ctx.strokeStyle = signInkColor; ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (e) => { if (!isDrawingSign) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const end = () => { isDrawingSign = false; };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+    }
+
+    function renderStampWorkspace(ws) {
+      ws.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-black/70 border border-white/10 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Official Stamp Preset</label>
+              <div id="stampPresetSlot"></div>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Corner Placement</label>
+              <div id="stampPosSlot"></div>
+            </div>
+          </div>
+          <p class="text-[11px] text-zinc-400">Stamps a bordered official badge with automatic date &amp; signer attribution (<span class="text-white font-semibold">${uiSettings.authorName}</span>) onto every page.</p>
+        </div>
+      `;
+      document.getElementById('stampPresetSlot').appendChild(createGlassSelect({
+        id: 'stampPresetSel',
+        options: [
+          { value: 'APPROVED', label: 'APPROVED (Emerald)' },
+          { value: 'PAID', label: 'PAID (Royal Blue)' },
+          { value: 'VERIFIED', label: 'VERIFIED (Teal)' },
+          { value: 'CONFIDENTIAL', label: 'CONFIDENTIAL (Crimson)' },
+          { value: 'DRAFT', label: 'DRAFT (Amber)' }
+        ],
+        value: 'APPROVED'
+      }));
+      document.getElementById('stampPosSlot').appendChild(createGlassSelect({
+        id: 'stampPosSel',
+        options: [
+          { value: 'top-right', label: 'Top Right' },
+          { value: 'top-left', label: 'Top Left' },
+          { value: 'bottom-right', label: 'Bottom Right' },
+          { value: 'bottom-left', label: 'Bottom Left' }
+        ],
+        value: 'top-right'
+      }));
+    }
+
+    function renderPageNumbersWorkspace(ws) {
+      ws.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-black/70 border border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Position</label>
+            <div id="pnPosSlot"></div>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Format Style</label>
+            <div id="pnFmtSlot"></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('pnPosSlot').appendChild(createGlassSelect({
+        id: 'pnPosSel',
+        options: [
+          { value: 'bottom-center', label: 'Bottom Center' },
+          { value: 'bottom-right', label: 'Bottom Right' },
+          { value: 'bottom-left', label: 'Bottom Left' },
+          { value: 'top-right', label: 'Top Right' },
+          { value: 'top-left', label: 'Top Left' }
+        ],
+        value: 'bottom-center'
+      }));
+      document.getElementById('pnFmtSlot').appendChild(createGlassSelect({
+        id: 'pnFmtSel',
+        options: [
+          { value: 'of', label: 'Page 1 of N' },
+          { value: 'slash', label: '1 / N' },
+          { value: 'num', label: '1' }
+        ],
+        value: 'of'
+      }));
+    }
+
+    function renderCropWorkspace(ws) {
+      ws.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-black/70 border border-white/10 space-y-3">
+          <p class="text-xs font-bold text-zinc-300">Trim or Expand Page Margins (in points, 72pt = 1 inch):</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div><label class="text-[11px] text-zinc-400 block mb-1">Top Trim (pt)</label><input id="cropTop" type="number" value="24" class="w-full h-10 px-3 rounded-xl bg-[#13131a] border border-white/10 text-xs text-white" /></div>
+            <div><label class="text-[11px] text-zinc-400 block mb-1">Bottom Trim (pt)</label><input id="cropBottom" type="number" value="24" class="w-full h-10 px-3 rounded-xl bg-[#13131a] border border-white/10 text-xs text-white" /></div>
+            <div><label class="text-[11px] text-zinc-400 block mb-1">Left Trim (pt)</label><input id="cropLeft" type="number" value="24" class="w-full h-10 px-3 rounded-xl bg-[#13131a] border border-white/10 text-xs text-white" /></div>
+            <div><label class="text-[11px] text-zinc-400 block mb-1">Right Trim (pt)</label><input id="cropRight" type="number" value="24" class="w-full h-10 px-3 rounded-xl bg-[#13131a] border border-white/10 text-xs text-white" /></div>
+          </div>
+          <p class="text-[11px] text-zinc-500">Use positive values to crop inward, or negative values (e.g. -24) to add clean white margins.</p>
+        </div>
+      `;
+    }
+
+    function renderCompressWorkspace(ws) {
+      ws.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-black/70 border border-white/10 space-y-2.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-zinc-400">Original File Size:</span>
+            <span class="font-extrabold text-white">${formatSize(toolState.bytes.byteLength)}</span>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Optimization Strategy</label>
+            <div id="compressModeSlot"></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('compressModeSlot').appendChild(createGlassSelect({
+        id: 'compressModeSel',
+        options: [
+          { value: 'smart', label: 'Smart Raster Re-Encode (Max Size Reduction)' },
+          { value: 'lossless', label: 'Lossless Object Stream Optimization (Keep Vector Text)' }
+        ],
+        value: 'smart'
+      }));
+    }
+
+    function renderGrayscaleWorkspace(ws) {
+      ws.innerHTML = `
+        <div class="p-4 rounded-2xl bg-black/70 border border-white/10 space-y-1.5">
+          <p class="text-xs font-bold text-white">Ready to convert ${toolState.pageCount} page(s) to crisp print-ready grayscale.</p>
+          <p class="text-[11px] text-zinc-400">Removes color ink overhead while sharpening dark text contrast for laser/inkjet printing.</p>
+        </div>
+      `;
+    }
+
+    function renderFlattenWorkspace(ws) {
+      ws.innerHTML = `
+        <div class="p-4 rounded-2xl bg-black/70 border border-white/10 space-y-1.5">
+          <p class="text-xs font-bold text-white">Flatten &amp; Lock (${toolState.pageCount} pages)</p>
+          <p class="text-[11px] text-zinc-400">Bakes all annotations, signatures, forms, and overlays into non-editable static page layers so recipients cannot alter your fields.</p>
+        </div>
+      `;
+    }
+
+    function renderPdfToImgWorkspace(ws) {
+      ws.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-black/70 border border-white/10 space-y-2.5">
+          <label class="text-[11px] font-semibold text-zinc-400 block">Output Image Format (${toolState.pageCount} pages will download)</label>
+          <div id="pdf2imgFmtSlot"></div>
+        </div>
+      `;
+      document.getElementById('pdf2imgFmtSlot').appendChild(createGlassSelect({
+        id: 'pdf2imgFmtSel',
+        options: [
+          { value: 'png', label: 'High-Resolution PNG (Lossless)' },
+          { value: 'jpeg', label: 'Compact JPG (92% Quality)' }
+        ],
+        value: 'png'
+      }));
+      document.getElementById('modalExecuteBtn').innerHTML = `<span>Export ${toolState.pageCount} Image(s)</span>`;
+    }
+
+    function renderInspectorWorkspace(ws, pdfDoc) {
+      const p0 = pdfDoc.getPage(0);
+      const { width, height } = p0.getSize();
+      ws.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-black/70 border border-white/10 space-y-3">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2.5 rounded-xl bg-[#13131a]">
+              <p class="text-[10px] text-zinc-400">Pages</p>
+              <p class="text-xs font-extrabold text-white mt-0.5">${toolState.pageCount}</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#13131a]">
+              <p class="text-[10px] text-zinc-400">Dimensions</p>
+              <p class="text-xs font-extrabold text-white mt-0.5">${Math.round(width)}×${Math.round(height)}pt</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#13131a]">
+              <p class="text-[10px] text-zinc-400">File Size</p>
+              <p class="text-xs font-extrabold accent-text mt-0.5">${formatSize(toolState.bytes.byteLength)}</p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div><label class="text-[11px] text-zinc-400 block mb-1">Document Title</label><input id="metaTitle" type="text" value="${(pdfDoc.getTitle() || toolState.filename).replace(/"/g, '&quot;')}" class="w-full h-9 px-3 rounded-xl bg-[#13131a] border border-white/10 text-xs text-white" /></div>
+            <div><label class="text-[11px] text-zinc-400 block mb-1">Author</label><input id="metaAuthor" type="text" value="${(pdfDoc.getAuthor() || uiSettings.authorName).replace(/"/g, '&quot;')}" class="w-full h-9 px-3 rounded-xl bg-[#13131a] border border-white/10 text-xs text-white" /></div>
+            <div><label class="text-[11px] text-zinc-400 block mb-1">Subject</label><input id="metaSubject" type="text" value="${(pdfDoc.getSubject() || '').replace(/"/g, '&quot;')}" class="w-full h-9 px-3 rounded-xl bg-[#13131a] border border-white/10 text-xs text-white" /></div>
+            <div><label class="text-[11px] text-zinc-400 block mb-1">Keywords</label><input id="metaKeywords" type="text" value="${(pdfDoc.getKeywords() || '').replace(/"/g, '&quot;')}" class="w-full h-9 px-3 rounded-xl bg-[#13131a] border border-white/10 text-xs text-white" /></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildMultiPdfMergeUi(container) {
+      container.innerHTML = `
+        <label class="border-2 border-dashed border-white/20 hover:border-white/35 rounded-2xl p-4 text-center cursor-pointer bg-black/60 flex flex-col items-center justify-center gap-1">
+          <i data-lucide="files" class="w-6 h-6 accent-text"></i>
+          <span class="text-xs font-bold text-white">+ Add PDFs to Merge Queue</span>
+          <span class="text-[11px] text-zinc-500">Select 2 or more PDF files</span>
+          <input type="file" accept="application/pdf" multiple class="hidden" onchange="handleMergeFilesAdded(event)" />
+        </label>
+        <div id="mergeQueueList" class="space-y-2"></div>
+      `;
+    }
+
+    async function handleMergeFilesAdded(e) {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        const bytes = new Uint8Array(await f.arrayBuffer());
+        const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+        toolState.files.push({ name: f.name, bytes, pages: doc.getPageCount() });
+      }
+      e.target.value = '';
+      renderMergeQueue();
+    }
+
+    function renderMergeQueue() {
+      const list = document.getElementById('mergeQueueList');
+      list.innerHTML = toolState.files.map((item, i) => `
+        <div class="p-3 rounded-xl bg-black/80 border border-white/10 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-white truncate">${i + 1}. ${item.name}</p>
+            <p class="text-[10px] text-zinc-400">${item.pages} pages • ${formatSize(item.bytes.byteLength)}</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="moveMergeItem(${i}, -1)" class="w-7 h-7 rounded-lg bg-[#13131a] text-xs font-bold text-white">↑</button>
+            <button type="button" onclick="moveMergeItem(${i}, 1)" class="w-7 h-7 rounded-lg bg-[#13131a] text-xs font-bold text-white">↓</button>
+            <button type="button" onclick="removeMergeItem(${i})" class="w-7 h-7 rounded-lg bg-red-950/70 text-xs font-bold text-red-300">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function moveMergeItem(idx, dir) {
+      const t = idx + dir;
+      if (t < 0 || t >= toolState.files.length) return;
+      [toolState.files[idx], toolState.files[t]] = [toolState.files[t], toolState.files[idx]];
+      renderMergeQueue();
+    }
+
+    function removeMergeItem(idx) { toolState.files.splice(idx, 1); renderMergeQueue(); }
+
+    function buildImagesToPdfUi(container) {
+      container.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="border-2 border-dashed border-white/20 hover:border-white/35 rounded-2xl p-4 text-center cursor-pointer bg-black/60 flex flex-col items-center justify-center gap-1">
+            <i data-lucide="image-plus" class="w-6 h-6 accent-text"></i>
+            <span class="text-xs font-bold text-white">+ Add Images (JPG/PNG)</span>
+            <input type="file" accept="image/*" multiple class="hidden" onchange="handleImg2PdfFiles(event)" />
+          </label>
+          <div class="p-3 rounded-2xl bg-black/60 border border-white/10 space-y-1.5">
+            <label class="text-[11px] font-semibold text-zinc-400 block">Page Fit Mode</label>
+            <div id="img2pdfFitSlot"></div>
+          </div>
+        </div>
+        <div id="img2pdfList" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+      `;
+      document.getElementById('img2pdfFitSlot').appendChild(createGlassSelect({
+        id: 'img2pdfFitSel',
+        options: [
+          { value: 'fit', label: 'Original Image Size' },
+          { value: 'a4', label: 'A4 Standard (595×842)' },
+          { value: 'letter', label: 'US Letter (612×792)' }
+        ],
+        value: uiSettings.pageSize || 'fit'
+      }));
+    }
+
+    async function handleImg2PdfFiles(e) {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        const img = await loadImageFromFile(f);
+        const c = document.createElement('canvas');
+        c.width = img.width;
+        c.height = img.height;
+        c.getContext('2d').drawImage(img, 0, 0);
+        toolState.files.push({ name: f.name, dataUrl: c.toDataURL('image/jpeg', 0.92) });
+      }
+      e.target.value = '';
+      renderImg2PdfQueue();
+    }
+
+    function renderImg2PdfQueue() {
+      const grid = document.getElementById('img2pdfList');
+      grid.innerHTML = toolState.files.map((item, i) => `
+        <div class="relative rounded-xl overflow-hidden border border-white/15 bg-black aspect-[3/4]">
+          <img src="${item.dataUrl}" class="w-full h-full object-cover" />
+          <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-bold text-white">#${i + 1}</span>
+          <button type="button" onclick="toolState.files.splice(${i},1);renderImg2PdfQueue();" class="absolute top-1 right-1 w-6 h-6 rounded bg-red-600 text-white text-xs font-bold">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function buildCreatorToolUi(container, toolId) {
+      if (toolId === 'text2pdf') {
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Document Title</label>
+                <input id="t2pTitle" type="text" value="Project Notes" class="w-full h-10 px-3 rounded-xl bg-black border border-white/15 text-xs text-white outline-none" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Font Size</label>
+                <div id="t2pFontSlot"></div>
+              </div>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-zinc-400 block mb-1">Body Content</label>
+              <textarea id="t2pBody" rows="8" placeholder="Write or paste your document text here..." class="w-full rounded-2xl bg-black border border-white/15 p-3.5 text-xs text-zinc-100 leading-relaxed outline-none"></textarea>
+            </div>
+          </div>
+        `;
+        document.getElementById('t2pFontSlot').appendChild(createGlassSelect({
+          id: 't2pFontSize',
+          options: [
+            { value: '11', label: '11pt Compact' },
+            { value: '13', label: '13pt Standard' },
+            { value: '16', label: '16pt Large' }
+          ],
+          value: '13'
+        }));
+      } else {
+        container.innerHTML = `
+          <div class="space-y-2.5">
+            <label class="text-[11px] font-semibold text-zinc-400 block">Paste HTML or Markdown Snippet</label>
+            <textarea id="h2pSource" rows="9" class="w-full rounded-2xl bg-black border border-white/15 p-3.5 text-xs font-mono text-zinc-100 outline-none"><h1>Executive Summary</h1>
+<p>Prepared by DevForgeLabs - Aditya Singh.</p>
+<ul>
+  <li>100% Offline Client-Side PDF Processing</li>
+  <li>AMOLED Glassmorphism Architecture</li>
+</ul></textarea>
+          </div>
+        `;
+      }
+    }
+
+    async function executeActiveTool() {
+      if (!activeTool) return;
+      const id = activeTool.id;
+      const btn = document.getElementById('modalExecuteBtn');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span>Processing...</span>`;
+
+      try {
+        if (id === 'text2pdf' || id === 'html2pdf') {
+          const rawText = id === 'text2pdf'
+            ? `${document.getElementById('t2pTitle').value}\n\n${document.getElementById('t2pBody').value}`
+            : document.getElementById('h2pSource').value
+                .replace(/<\/(p|div|h[1-6]|li|tr|br)>/gi, '\n')
+                .replace(/<[^>]+>/g, ' ')
+                .replace(/[ \t]+/g, ' ')
+                .trim();
+          const cleanText = sanitizePdfText(rawText);
+          const fontSize = id === 'text2pdf' ? Number(document.getElementById('t2pFontSize').getGlassValue()) : 12;
+
+          const pageDims = uiSettings.pageSize === 'letter' ? [612, 792] : [595, 842];
+          const outPdf = await PDFDocument.create();
+          const font = await outPdf.embedFont(StandardFonts.Helvetica);
+          let page = outPdf.addPage(pageDims);
+          let y = pageDims[1] - 52;
+          const lineHeight = fontSize * 1.45;
+          const maxW = pageDims[0] - 100;
+
+          for (const para of cleanText.split('\n')) {
+            const words = para.split(' ');
+            let line = '';
+            for (const w of words) {
+              const testLine = line ? `${line} ${w}` : w;
+              if (font.widthOfTextAtSize(testLine, fontSize) > maxW) {
+                page.drawText(line, { x: 50, y, size: fontSize, font, color: rgb(0.1, 0.1, 0.12) });
+                y -= lineHeight;
+                line = w;
+                if (y < 60) { page = outPdf.addPage(pageDims); y = pageDims[1] - 52; }
+              } else {
+                line = testLine;
+              }
+            }
+            if (line) page.drawText(line, { x: 50, y, size: fontSize, font, color: rgb(0.1, 0.1, 0.12) });
+            y -= lineHeight;
+            if (y < 60) { page = outPdf.addPage(pageDims); y = pageDims[1] - 52; }
+          }
+
+          await savePdfToVault(`Document_${Date.now()}.pdf`, await outPdf.save());
+          showToast('Document compiled to PDF!', 'success');
+          closeToolModal();
+          return;
+        }
+
+        if (id === 'merge') {
+          if (toolState.files.length < 2) throw new Error('Add at least 2 PDFs to merge');
+          const merged = await PDFDocument.create();
+          for (const item of toolState.files) {
+            const src = await PDFDocument.load(item.bytes, { ignoreEncryption: true });
+            const copied = await merged.copyPages(src, src.getPageIndices());
+            copied.forEach(p => merged.addPage(p));
+          }
+          await savePdfToVault(`Merged_${Date.now()}.pdf`, await merged.save());
+          showToast('PDFs merged successfully!', 'success');
+          closeToolModal();
+          return;
+        }
+
+        if (id === 'img2pdf') {
+          if (!toolState.files.length) throw new Error('Add at least 1 image first');
+          const fit = document.getElementById('img2pdfFitSel').getGlassValue();
+          const outPdf = await PDFDocument.create();
+          for (const item of toolState.files) {
+            const imgBytes = await fetch(item.dataUrl).then(r => r.arrayBuffer());
+            const jpg = await outPdf.embedJpg(imgBytes);
+            if (fit === 'fit') {
+              const p = outPdf.addPage([jpg.width, jpg.height]);
+              p.drawImage(jpg, { x: 0, y: 0, width: jpg.width, height: jpg.height });
+            } else {
+              const dims = fit === 'letter' ? [612, 792] : [595, 842];
+              const p = outPdf.addPage(dims);
+              const scale = Math.min((dims[0] - 40) / jpg.width, (dims[1] - 40) / jpg.height);
+              const w = jpg.width * scale;
+              const h = jpg.height * scale;
+              p.drawImage(jpg, { x: (dims[0] - w) / 2, y: (dims[1] - h) / 2, width: w, height: h });
+            }
+          }
+          await savePdfToVault(`Images_${Date.now()}.pdf`, await outPdf.save());
+          showToast('Images converted to PDF!', 'success');
+          closeToolModal();
+          return;
+        }
+
+        if (!toolState.bytes) throw new Error('Please select a PDF document first');
+        const baseName = toolState.filename.replace(/\.pdf$/i, '');
+
+        if (id === 'rotate') {
+          if (toolState.rotations.every(r => r === 0)) throw new Error('Tap at least one page or bulk rotate button first');
+          const pdf = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+          pdf.getPages().forEach((p, idx) => {
+            const cur = p.getRotation().angle;
+            p.setRotation(degrees((cur + toolState.rotations[idx]) % 360));
+          });
+          await savePdfToVault(`${baseName}_rotated.pdf`, await pdf.save());
+          showToast('Rotated PDF saved!', 'success');
+          closeToolModal();
+        } else if (id === 'split') {
+          const mode = document.getElementById('splitModeSelect').getGlassValue();
+          const raw = document.getElementById('splitRangeInput').value.trim();
+          const src = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+          const total = src.getPageCount();
+
+          if (mode === 'every') {
+            const step = Math.max(1, parseInt(raw, 10) || 1);
+            let part = 1;
+            for (let i = 0; i < total; i += step) {
+              const out = await PDFDocument.create();
+              const idxs = [];
+              for (let j = i; j < Math.min(total, i + step); j++) idxs.push(j);
+              const pages = await out.copyPages(src, idxs);
+              pages.forEach(p => out.addPage(p));
+              await savePdfToVault(`${baseName}_part${part++}.pdf`, await out.save());
+            }
+            showToast(`Split into ${part - 1} PDF files!`, 'success');
+          } else {
+            const indices = parsePageRanges(raw, total);
+            if (!indices.length) throw new Error('Invalid page range');
+            const out = await PDFDocument.create();
+            const pages = await out.copyPages(src, indices);
+            pages.forEach(p => out.addPage(p));
+            await savePdfToVault(`${baseName}_split.pdf`, await out.save());
+            showToast('Split range saved!', 'success');
+          }
+          closeToolModal();
+        } else if (id === 'extract') {
+          if (!toolState.selected.size) throw new Error('Tap at least 1 page to extract');
+          const src = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+          const out = await PDFDocument.create();
+          const idxs = Array.from(toolState.selected).sort((a, b) => a - b);
+          const pages = await out.copyPages(src, idxs);
+          pages.forEach(p => out.addPage(p));
+          await savePdfToVault(`${baseName}_extracted.pdf`, await out.save());
+          showToast(`Extracted ${idxs.length} page(s)!`, 'success');
+          closeToolModal();
+        } else if (id === 'delete') {
+          if (!toolState.selected.size) throw new Error('Tap at least 1 page to delete');
+          if (toolState.selected.size >= toolState.pageCount) throw new Error('Cannot delete every page in the PDF');
+          const src = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+          const out = await PDFDocument.create();
+          const keep = [];
+          for (let i = 0; i < toolState.pageCount; i++) {
+            if (!toolState.selected.has(i)) keep.push(i);
+          }
+          const pages = await out.copyPages(src, keep);
+          pages.forEach(p => out.addPage(p));
+          await savePdfToVault(`${baseName}_trimmed.pdf`, await out.save());
+          showToast(`Deleted ${toolState.selected.size} page(s)!`, 'success');
+          closeToolModal();
+        } else if (id === 'reorder') {
+          const src = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+          const out = await PDFDocument.create();
+          const pages = await out.copyPages(src, toolState.order);
+          pages.forEach(p => out.addPage(p));
+          await savePdfToVault(`${baseName}_reordered.pdf`, await out.save());
+          showToast('Reordered PDF saved!', 'success');
+          closeToolModal();
+        } else if (id === 'duplicate') {
+          if (!toolState.selected.size) throw new Error('Tap at least 1 page to duplicate');
+          const copies = Math.min(10, Math.max(1, parseInt(document.getElementById('dupCopiesInput').value, 10) || 1));
+          const src = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+          const out = await PDFDocument.create();
+          const seq = [];
+          for (let i = 0; i < toolState.pageCount; i++) {
+            seq.push(i);
+            if (toolState.selected.has(i)) {
+              for (let c = 0; c < copies; c++) seq.push(i);
+            }
+          }
+          const pages = await out.copyPages(src, seq);
+          pages.forEach(p => out.addPage(p));
+          await savePdfToVault(`${baseName}_duplicated.pdf`, await out.save());
+          showToast('Pages duplicated & saved!', 'success');
+          closeToolModal();
+        } else if (id === 'watermark') {
+          const text = sanitizePdfText(document.getElementById('wmText').value.trim() || 'CONFIDENTIAL');
+          const colorKey = document.getElementById('wmColorSel').getGlassValue();
+          const angle = Number(document.getElementById('wmAngleSel').getGlassValue());
+          const opacity = Number(document.getElementById('wmOpRange').value) / 100;
+          const size = Number(document.getElementById('wmSizeRange').value);
+
+          const rgbMap = {
+            red: rgb(0.88, 0.11, 0.28),
+            gray: rgb(0.35, 0.4, 0.48),
+            blue: rgb(0.15, 0.38, 0.92),
+            black: rgb(0.08, 0.08, 0.1)
+          };
+
+          const pdf = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+          const font = await pdf.embedFont(StandardFonts.HelveticaBold);
+          const rad = (angle * Math.PI) / 180;
+
+          pdf.getPages().forEach(page => {
+            const { width, height } = page.getSize();
+            const textWidth = font.widthOfTextAtSize(text, size);
+            const cx = width / 2 - (textWidth / 2) * Math.cos(rad);
+            const cy = height / 2 - (textWidth / 2) * Math.sin(rad);
+            page.drawText(text, {
+              x: Math.max(20, cx),
+              y: Math.max(40, cy),
+              size,
+              font,
+              color: rgbMap[colorKey] || rgbMap.red,
+              opacity,
+              rotate: degrees(angle)
+            });
+          });
+          await savePdfToVault(`${baseName}_watermarked.pdf`, await pdf.save());
+          showToast('Watermark stamped!', 'success');
+          closeToolModal();
+        } else if (id === 'sign') {
+          let sigPngBytes;
+          if (signMode === 'draw') {
+            const canvas = document.getElementById('signCanvas');
+            const blank = document.createElement('canvas');
+            blank.width = canvas.width;
+            blank.height = canvas.height;
+            if (canvas.toDataURL() === blank.toDataURL()) throw new Error('Please draw your signature on the white pad first');
+            sigPngBytes = await fetch(canvas.toDataURL('image/png')).then(r => r.arrayBuffer());
+          } else {
+            const typed = (document.getElementById('signTypedInput').value || '').trim();
+            if (!typed) throw new Error('Enter your signature name');
+            const c = document.createElement('canvas');
+            c.width = 420;
+            c.height = 120;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#0F172A';
+            ctx.font = '700 54px Caveat, cursive';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(typed, 210, 60);
+            sigPngBytes = await fetch(c.toDataURL('image/png')).then(r => r.arrayBuffer());
+          }
+
+          const targetMode = document.getElementById('signPagesSel').getGlassValue();
+          const posMode = document.getElementById('signPosSel').getGlassValue();
+          const pdf = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+          const sigImg = await pdf.embedPng(sigPngBytes);
+          const pages = pdf.getPages();
+
+          pages.forEach((p, idx) => {
+            if (targetMode === 'first' && idx !== 0) return;
+            if (targetMode === 'last' && idx !== pages.length - 1) return;
+            const { width } = p.getSize();
+            const sigW = 145;
+            const sigH = 48;
+            let x = width - sigW - 36;
+            if (posMode === 'bottom-left') x = 36;
+            if (posMode === 'bottom-center') x = (width - sigW) / 2;
+            p.drawImage(sigImg, { x, y: 34, width: sigW, height: sigH });
+          });
+
+          await savePdfToVault(`${baseName}_signed.pdf`, await pdf.save());
+          showToast('Signature applied to PDF!', 'success');
+          closeToolModal();
+        } else if (id === 'stamp') {
+          const preset = document.getElementById('stampPresetSel').getGlassValue();
+          const pos = document.getElementById('stampPosSel').getGlassValue();
+          const stampColors = {
+            APPROVED: rgb(0.06, 0.72, 0.5),
+            PAID: rgb(0.23, 0.51, 0.96),
+            VERIFIED: rgb(0.08, 0.72, 0.65),
+            CONFIDENTIAL: rgb(0.94, 0.27, 0.27),
+            DRAFT: rgb(0.96, 0.62, 0.04)
+          };
+          const col = stampColors[preset] || stampColors.APPROVED;
+          const pdf = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+          const font = await pdf.embedFont(StandardFonts.HelveticaBold);
+          const dateTag = sanitizePdfText(`${new Date().toLocaleDateString()} • ${uiSettings.authorName}`);
+
+          pdf.getPages().forEach(p => {
+            const { width, height } = p.getSize();
+            const bw = 155, bh = 44;
+            let x = width - bw - 28;
+            let y = height - bh - 28;
+            if (pos.includes('left')) x = 28;
+            if (pos.includes('bottom')) y = 28;
+
+            p.drawRectangle({ x, y, width: bw, height: bh, borderColor: col, borderWidth: 2.2, opacity: 0.9 });
+            p.drawText(preset, { x: x + 12, y: y + 22, size: 14, font, color: col });
+            p.drawText(dateTag.slice(0, 26), { x: x + 12, y: y + 8, size: 7.5, font, color: col });
+          });
+          await savePdfToVault(`${baseName}_${preset.toLowerCase()}.pdf`, await pdf.save());
+          showToast(`${preset} badge stamped!`, 'success');
+          closeToolModal();
+        } else if (id === 'pagenums') {
+          const pos = document.getElementById('pnPosSel').getGlassValue();
+          const fmt = document.getElementById('pnFmtSel').getGlassValue();
+          const pdf = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+          const font = await pdf.embedFont(StandardFonts.HelveticaBold);
+          const pages = pdf.getPages();
+          pages.forEach((p, idx) => {
+            const { width, height } = p.getSize();
+            const label = fmt === 'of' ? `Page ${idx + 1} of ${pages.length}` : fmt === 'slash' ? `${idx + 1} / ${pages.length}` : `${idx + 1}`;
+            const tw = font.widthOfTextAtSize(label, 10);
+            let x = (width - tw) / 2;
+            let y = 22;
+            if (pos.includes('left')) x = 32;
+            if (pos.includes('right')) x = width - tw - 32;
+            if (pos.includes('top')) y = height - 28;
+            p.drawText(label, { x, y, size: 10, font, color: rgb(0.25, 0.25, 0.3) });
+          });
+          await savePdfToVault(`${baseName}_numbered.pdf`, await pdf.save());
+          showToast('Page numbers added!', 'success');
+          closeToolModal();
+        } else if (id === 'crop') {
+          const t = Number(document.getElementById('cropTop').value) || 0;
+          const b = Number(document.getElementById('cropBottom').value) || 0;
+          const l = Number(document.getElementById('cropLeft').value) || 0;
+          const r = Number(document.getElementById('cropRight').value) || 0;
+          const pdf = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+          pdf.getPages().forEach(p => {
+            const { width, height } = p.getSize();
+            p.setCropBox(l, b, Math.max(100, width - l - r), Math.max(100, height - t - b));
+          });
+          await savePdfToVault(`${baseName}_cropped.pdf`, await pdf.save());
+          showToast('Page margins adjusted!', 'success');
+          closeToolModal();
+        } else if (id === 'compress') {
+          const mode = document.getElementById('compressModeSel').getGlassValue();
+          const qual = uiSettings.exportQual === 'low' ? 0.45 : uiSettings.exportQual === 'medium' ? 0.62 : 0.74;
+          let outBytes;
+          if (mode === 'lossless') {
+            const pdf = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+            outBytes = await pdf.save({ useObjectStreams: true });
+          } else {
+            outBytes = await rasterizePdfPages(toolState.bytes, false, qual, 1.25);
+          }
+          const savedPct = Math.max(0, Math.round((1 - outBytes.byteLength / toolState.bytes.byteLength) * 100));
+          await savePdfToVault(`${baseName}_compressed.pdf`, outBytes);
+          showToast(`Compressed! (${savedPct}% smaller)`, 'success');
+          closeToolModal();
+        } else if (id === 'grayscale') {
+          const outBytes = await rasterizePdfPages(toolState.bytes, true, 0.85, 1.5);
+          await savePdfToVault(`${baseName}_grayscale.pdf`, outBytes);
+          showToast('Grayscale print PDF created!', 'success');
+          closeToolModal();
+        } else if (id === 'flatten') {
+          const outBytes = await rasterizePdfPages(toolState.bytes, false, 0.9, 1.6);
+          await savePdfToVault(`${baseName}_flattened.pdf`, outBytes);
+          showToast('Flattened & locked PDF saved!', 'success');
+          closeToolModal();
+        } else if (id === 'pdf2img') {
+          const fmt = document.getElementById('pdf2imgFmtSel').getGlassValue();
+          const pdf = await pdfjsLib.getDocument({ data: toolState.bytes.slice(0) }).promise;
+          for (let p = 1; p <= pdf.numPages; p++) {
+            const page = await pdf.getPage(p);
+            const vp = page.getViewport({ scale: 2.0 });
+            const canvas = document.createElement('canvas');
+            canvas.width = vp.width;
+            canvas.height = vp.height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            await page.render({ canvasContext: ctx, viewport: vp }).promise;
+            const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
+            const dataUrl = canvas.toDataURL(mime, 0.92);
+            const imgBytes = await fetch(dataUrl).then(r => r.arrayBuffer());
+            await triggerDownloadBytes(`${baseName}_page_${p}.${fmt}`, imgBytes, mime);
+          }
+          showToast(`Exported ${pdf.numPages} image(s)!`, 'success');
+          closeToolModal();
+        } else if (id === 'inspector') {
+          const pdf = await PDFDocument.load(toolState.bytes, { ignoreEncryption: true });
+          pdf.setTitle(sanitizePdfText(document.getElementById('metaTitle').value));
+          pdf.setAuthor(sanitizePdfText(document.getElementById('metaAuthor').value));
+          pdf.setSubject(sanitizePdfText(document.getElementById('metaSubject').value));
+          pdf.setKeywords([sanitizePdfText(document.getElementById('metaKeywords').value)]);
+          await savePdfToVault(`${baseName}_metadata.pdf`, await pdf.save());
+          showToast('PDF Metadata updated & saved!', 'success');
+          closeToolModal();
+        }
+      } catch (err) {
+        showToast(err.message || 'Operation failed', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    async function rasterizePdfPages(srcBytes, grayscale = false, quality = 0.8, scale = 1.4) {
+      const pdf = await pdfjsLib.getDocument({ data: srcBytes.slice(0) }).promise;
+      const outPdf = await PDFDocument.create();
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const vp = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+        if (grayscale) {
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            d[i] = d[i + 1] = d[i + 2] = lum;
+          }
+          ctx.putImageData(imgData, 0, 0);
+        }
+
+        const jpgBytes = await fetch(canvas.toDataURL('image/jpeg', quality)).then(r => r.arrayBuffer());
+        const jpg = await outPdf.embedJpg(jpgBytes);
+        const newPage = outPdf.addPage([vp.width / scale, vp.height / scale]);
+        newPage.drawImage(jpg, { x: 0, y: 0, width: vp.width / scale, height: vp.height / scale });
+      }
+      return await outPdf.save();
+    }
+
+    function parsePageRanges(str, maxPages) {
+      const result = new Set();
+      str.split(',').forEach(part => {
+        const clean = part.trim();
+        if (!clean) return;
+        if (clean.includes('-')) {
+          const [a, b] = clean.split('-').map(n => parseInt(n.trim(), 10));
+          if (!isNaN(a) && !isNaN(b)) {
+            for (let i = Math.max(1, a); i <= Math.min(maxPages, b); i++) result.add(i - 1);
+          }
+        } else {
+          const n = parseInt(clean, 10);
+          if (!isNaN(n) && n >= 1 && n <= maxPages) result.add(n - 1);
+        }
+      });
+      return Array.from(result).sort((a, b) => a - b);
+    }
+
+    // ==================== OFFLINE AI OCR ENGINE ====================
+    let ocrSelectedFile = null;
+
+    function handleOcrFileSelect(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      ocrSelectedFile = f;
+      document.getElementById('ocrFileLabel').textContent = f.name;
+      showToast(`Loaded ${f.name} for OCR`, 'info');
+    }
+
+    async function runOcrExtraction() {
+      if (!ocrSelectedFile) return showToast('Upload an image or PDF first', 'error');
+      const lang = document.getElementById('ocrLangSelect').getGlassValue();
+      const progressWrap = document.getElementById('ocrProgressWrap');
+      const progressBar = document.getElementById('ocrProgressBar');
+      const statusText = document.getElementById('ocrStatusText');
+      const pctText = document.getElementById('ocrPercentText');
+
+      progressWrap.classList.remove('hidden');
+      progressBar.style.width = '5%';
+      pctText.textContent = '5%';
+      statusText.textContent = 'Preparing document canvas...';
+
+      try {
+        let imageSource = ocrSelectedFile;
+        if (ocrSelectedFile.type === 'application/pdf') {
+          const pageNum = Math.max(1, parseInt(document.getElementById('ocrPdfPageInput').value, 10) || 1);
+          const buf = new Uint8Array(await ocrSelectedFile.arrayBuffer());
+          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+          const clampedPage = Math.min(pdf.numPages, pageNum);
+          const page = await pdf.getPage(clampedPage);
+          const vp = page.getViewport({ scale: 2.0 });
+          const canvas = document.createElement('canvas');
+          canvas.width = vp.width;
+          canvas.height = vp.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+          imageSource = canvas;
+        }
+
+        const worker = await Tesseract.createWorker(lang, 1, {
+          logger: m => {
+            if (m.status) statusText.textContent = m.status;
+            if (typeof m.progress === 'number') {
+              const pct = Math.round(m.progress * 100);
+              progressBar.style.width = `${pct}%`;
+              pctText.textContent = `${pct}%`;
+            }
+          }
+        });
+
+        const { data: { text } } = await worker.recognize(imageSource);
+        await worker.terminate();
+
+        document.getElementById('ocrResultTextarea').value = text.trim();
+        showToast('OCR text extraction complete!', 'success');
+      } catch (err) {
+        showToast(`OCR error: ${err.message}`, 'error');
+      } finally {
+        setTimeout(() => progressWrap.classList.add('hidden'), 1200);
+      }
+    }
+
+    function copyOcrText() {
+      const ta = document.getElementById('ocrResultTextarea');
+      if (!ta.value.trim()) return showToast('Nothing to copy', 'error');
+      ta.select();
+      document.execCommand('copy');
+      showToast('Copied extracted text to clipboard!', 'success');
+    }
+
+    async function downloadOcrTxt() {
+      const txt = document.getElementById('ocrResultTextarea').value;
+      if (!txt.trim()) return showToast('Extract text first', 'error');
+      await triggerDownloadBytes(`OCR_Extract_${Date.now()}.txt`, new TextEncoder().encode(txt), 'text/plain');
+    }
+
+    async function saveOcrAsPdf() {
+      const txt = sanitizePdfText(document.getElementById('ocrResultTextarea').value);
+      if (!txt.trim()) return showToast('Extract text before saving PDF', 'error');
+      const pdf = await PDFDocument.create();
+      const font = await pdf.embedFont(StandardFonts.Helvetica);
+      let page = pdf.addPage([595, 842]);
+      let y = 790;
+      for (const rawLine of txt.split('\n')) {
+        const words = rawLine.split(' ');
+        let line = '';
+        for (const w of words) {
+          const test = line ? `${line} ${w}` : w;
+          if (font.widthOfTextAtSize(test, 11) > 495) {
+            page.drawText(line, { x: 48, y, size: 11, font, color: rgb(0.1, 0.1, 0.12) });
+            y -= 16;
+            line = w;
+            if (y < 55) { page = pdf.addPage([595, 842]); y = 790; }
+          } else {
+            line = test;
+          }
+        }
+        if (line) page.drawText(line, { x: 48, y, size: 11, font, color: rgb(0.1, 0.1, 0.12) });
+        y -= 16;
+        if (y < 55) { page = pdf.addPage([595, 842]); y = 790; }
+      }
+      await savePdfToVault(`OCR_Searchable_${Date.now()}.pdf`, await pdf.save());
+      showToast('Saved Searchable OCR PDF to Downloads & Home!', 'success');
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', async () => {
+      try { loadSettingsState(); } catch (_) {}
+
+      try {
+        document.getElementById('homeSortContainer').appendChild(createGlassSelect({
+          id: 'homeSortSelect',
+          options: [
+            { value: 'newest', label: 'Sort: Newest First' },
+            { value: 'oldest', label: 'Sort: Oldest First' },
+            { value: 'largest', label: 'Sort: Largest Size' },
+            { value: 'name', label: 'Sort: A → Z Name' }
+          ],
+          value: 'newest',
+          onChange: (val) => { homeSortMode = val; renderHomeVault(); }
+        }));
+
+        const ocrLangOptions = [
+          { value: 'eng', label: 'English (ENG)' },
+          { value: 'hin', label: 'Hindi (HIN)' },
+          { value: 'spa', label: 'Spanish (SPA)' },
+          { value: 'fra', label: 'French (FRA)' },
+          { value: 'deu', label: 'German (DEU)' }
+        ];
+
+        const ocrLangDropdown = createGlassSelect({
+          id: 'ocrLangSelect',
+          options: ocrLangOptions,
+          value: uiSettings.ocrLang || 'eng'
+        });
+        document.getElementById('ocrLangContainer').appendChild(ocrLangDropdown);
+
+        document.getElementById('prefScanFilterContainer').appendChild(createGlassSelect({
+          id: 'prefScanFilterSelect',
+          options: [
+            { value: 'magic', label: 'Magic Color' },
+            { value: 'bw', label: 'B&W Document Scan' },
+            { value: 'grayscale', label: 'Grayscale' },
+            { value: 'original', label: 'Original Photo' }
+          ],
+          value: uiSettings.scanFilter,
+          onChange: (val) => { setScanFilter(val); saveSettingsState(); }
+        }));
+
+        document.getElementById('prefPageSizeContainer').appendChild(createGlassSelect({
+          id: 'prefPageSizeSelect',
+          options: [
+            { value: 'a4', label: 'A4 Standard (595×842)' },
+            { value: 'letter', label: 'US Letter (612×792)' },
+            { value: 'fit', label: 'Fit to Content' }
+          ],
+          value: uiSettings.pageSize,
+          onChange: () => saveSettingsState()
+        }));
+
+        document.getElementById('prefExportQualContainer').appendChild(createGlassSelect({
+          id: 'prefExportQualSelect',
+          options: [
+            { value: 'high', label: 'High Quality (Balanced)' },
+            { value: 'medium', label: 'Medium (Web Optimized)' },
+            { value: 'low', label: 'Compact (Max Compression)' }
+          ],
+          value: uiSettings.exportQual,
+          onChange: () => saveSettingsState()
+        }));
+
+        document.getElementById('prefOcrLangContainer').appendChild(createGlassSelect({
+          id: 'prefOcrLangSelect',
+          options: ocrLangOptions,
+          value: uiSettings.ocrLang || 'eng',
+          onChange: (val) => {
+            ocrLangDropdown.setGlassValue(val);
+            saveSettingsState();
+          }
+        }));
+      } catch (_) {}
+
+      setScanFilter(uiSettings.scanFilter);
+      setToolCategory('all');
+      switchPanel('home');
+      try { await refreshHomeVault(); } catch (_) {}
+      safeRefreshIcons();
+    });
+  </script>
+</body>
+</html>

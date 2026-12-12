@@ -1,7 +1,7 @@
 {
   "name": "pdf-craft",
   "version": "2.0.0-beta",
-  "description": "PDF Craft — AMOLED Glass PDF Studio by DevForgeLabs",
+  "description": "PDF Craft — Offline AMOLED Glass PDF Studio by DevForgeLabs",
   "dependencies": {
     "@capacitor/android": "^6.1.2",
     "@capacitor/core": "^6.1.2",

@@ -1,4 +1,4 @@
-name: Build PDF Craft Android APK
+name: Build PDF Craft Offline Android APK
 
 on:
   push:
@@ -18,23 +18,42 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Set up Java 17
+      - name: Set up Java 17 (for Android Gradle)
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Bundle Offline Vendor Libraries into www/vendor
+        run: |
+          mkdir -p www/vendor
+          curl -fsSL "https://cdn.tailwindcss.com" -o www/vendor/tailwindcss.js
+          curl -fsSL "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" -o www/vendor/pdf-lib.min.js
+          curl -fsSL "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" -o www/vendor/pdf.min.js
+          curl -fsSL "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js" -o www/vendor/pdf.worker.min.js
+          curl -fsSL "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" -o www/vendor/tesseract.min.js
+          curl -fsSL "https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" -o www/vendor/lucide.min.js
+
       - name: Install Capacitor dependencies
         run: npm install
 
-      - name: Generate Android project & sync web assets
+      - name: Configure Capacitor & Sync Android Web Assets
         run: |
+          rm -f capacitor.config.ts
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.devforgelabs.pdfcraft",
+            "appName": "PDF Craft",
+            "webDir": "www",
+            "bundledWebRuntime": false
+          }
+          EOF
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
 
-      - name: Apply Custom PDF Craft Launcher Icon
+      - name: Apply Custom Red PDF Craft Launcher Icon
         run: |
           RES="android/app/src/main/res"
           rm -rf "$RES"/mipmap-*
@@ -76,11 +95,14 @@ jobs:
 
           cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
 
-      - name: Configure Camera & Downloads Permissions
+      - name: Configure Camera & Storage Permissions
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           if ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
-            sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />|' "$MANIFEST"
+            sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />|' "$MANIFEST"
           fi
           if ! grep -q "requestLegacyExternalStorage" "$MANIFEST"; then
             sed -i 's|<application|<application android:requestLegacyExternalStorage="true"|' "$MANIFEST"
@@ -92,9 +114,9 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload PDF Craft v2.beta APK
+      - name: Upload PDF Craft v2.beta Hardened APK
         uses: actions/upload-artifact@v4
         with:
-          name: PDF-Craft-v2.beta-APK
+          name: PDF-Craft-v2.beta-Hardened-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30

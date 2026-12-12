@@ -541,8 +541,8 @@
 
         <div class="flex items-center justify-between p-3 rounded-xl bg-[#0b0b0f] border border-white/10">
           <div>
-            <p class="text-xs font-bold text-white">Auto-Save to Downloads Folder</p>
-            <p class="text-[11px] text-zinc-400">Export file directly to Downloads in addition to Home Vault</p>
+            <p class="text-xs font-bold text-white">Auto-Save to Documents / Share Sheet</p>
+            <p class="text-[11px] text-zinc-400">Saves to Documents/PDF Craft &amp; opens Android Save/Share sheet</p>
           </div>
           <label class="relative inline-flex items-center cursor-pointer">
             <input id="prefAutoDownload" type="checkbox" checked onchange="saveSettingsState()" class="sr-only peer" />
@@ -948,7 +948,7 @@
       showToast('Theme & defaults restored!', 'success');
     }
 
-    // ==================== INDEXEDDB VAULT + NATIVE ANDROID DOWNLOADS SAVER ====================
+    // ==================== INDEXEDDB VAULT + NATIVE ANDROID DOCUMENTS & SHARE SAVER ====================
     const DB_NAME = 'PDFCraftDB';
     const STORE_NAME = 'documents';
     let vaultDocs = [];
@@ -1004,27 +1004,46 @@
       const isNative = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
 
       if (isNative && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
+        const { Filesystem, Share } = window.Capacitor.Plugins;
+        const base64Data = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(String(reader.result).split(',')[1]);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+
         try {
-          const { Filesystem } = window.Capacitor.Plugins;
-          if (Filesystem.requestPermissions) {
-            await Filesystem.requestPermissions();
-          }
-          const base64Data = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onloadend = () => resolve(String(reader.result).split(',')[1]);
-            reader.onerror = reject;
-            reader.readAsDataURL(blob);
-          });
-          await Filesystem.writeFile({
-            path: `Download/${filename}`,
+          const saved = await Filesystem.writeFile({
+            path: `PDF Craft/${filename}`,
             data: base64Data,
-            directory: 'EXTERNAL_STORAGE',
+            directory: 'DOCUMENTS',
             recursive: true
           });
-          showToast(`Saved to Downloads/${filename}`, 'success');
+          showToast(`Saved to Documents/PDF Craft/${filename}`, 'success');
+
+          if (Share && Share.share) {
+            await Share.share({
+              title: filename,
+              url: saved.uri,
+              dialogTitle: `Save or Open ${filename}`
+            });
+          }
           return;
         } catch (err) {
-          console.warn('Native Download fallback:', err);
+          console.warn('Documents write fallback to Cache:', err);
+          const cached = await Filesystem.writeFile({
+            path: filename,
+            data: base64Data,
+            directory: 'CACHE'
+          });
+          if (Share && Share.share) {
+            await Share.share({
+              title: filename,
+              url: cached.uri,
+              dialogTitle: `Save or Open ${filename}`
+            });
+            return;
+          }
         }
       }
 
@@ -1036,6 +1055,7 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast(`Downloaded ${filename}`, 'success');
     }
 
     async function handleImportPdfsToHome(e) {
@@ -1190,7 +1210,6 @@
       const doc = vaultDocs.find(d => d.id === id);
       if (!doc) return;
       await triggerDownloadBytes(doc.name, doc.bytes, 'application/pdf');
-      showToast(`Saved ${doc.name} to Downloads`, 'success');
     }
 
     async function deleteVaultDoc(id) {
@@ -1466,7 +1485,7 @@
       await savePdfToVault(`Scan_${new Date().toISOString().slice(0, 10)}_${Date.now().toString().slice(-4)}.pdf`, pdfBytes);
       scannedImages = [];
       renderScannedPages();
-      showToast('Scanned PDF saved to Downloads & Home!', 'success');
+      showToast('Scanned PDF saved!', 'success');
       switchPanel('home');
     }
 
@@ -2923,7 +2942,7 @@
         if (y < 55) { page = pdf.addPage([595, 842]); y = 790; }
       }
       await savePdfToVault(`OCR_Searchable_${Date.now()}.pdf`, await pdf.save());
-      showToast('Saved Searchable OCR PDF to Downloads & Home!', 'success');
+      showToast('Saved Searchable OCR PDF!', 'success');
     }
 
     // ==================== INITIALIZATION ====================

@@ -78,19 +78,15 @@ jobs:
               android:height="108dp"
               android:viewportWidth="108"
               android:viewportHeight="108">
-              <!-- White Folded-Corner Document Sheet -->
               <path
                   android:fillColor="#FFFFFF"
                   android:pathData="M34,24h28l16,16v40c0,3.3 -2.7,6 -6,6H34c-3.3,0 -6,-2.7 -6,-6V30C28,26.7 30.7,24 34,24z"/>
-              <!-- Soft Pink Folded Dog-Ear Corner -->
               <path
                   android:fillColor="#FDA4AF"
                   android:pathData="M62,24v12c0,2.2 1.8,4 4,4h12z"/>
-              <!-- Bold Red PDF Lettering (P, D, F) -->
               <path
                   android:fillColor="#E11D48"
                   android:pathData="M36,46h5.5c2.2,0 3.8,1.4 3.8,3.5s-1.6,3.5 -3.8,3.5H39v4h-3V46zM39,48.3v2.4h2.2c0.8,0 1.3,-0.5 1.3,-1.2s-0.5,-1.2 -1.3,-1.2H39zM47.2,46h4.5c3.5,0 5.8,2.2 5.8,5.5s-2.3,5.5 -5.8,5.5h-4.5V46zM50.2,48.5v6h1.4c1.8,0 3,-1.2 3,-3s-1.2,-3 -3,-3H50.2zM59.5,46h8v2.5h-5v1.8h4.3v2.4h-4.3V57h-3V46z"/>
-              <!-- Three Horizontal Red Document Lines -->
               <path
                   android:fillColor="#E11D48"
                   android:pathData="M36,62h34v4H36zM36,70h34v4H36zM36,78h22v4H36z"/>
@@ -107,7 +103,6 @@ jobs:
 
           cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
 
-          # Also render crisp PNG mipmap icons for all legacy/custom launchers
           python3 - << 'PY'
           import os
           from PIL import Image, ImageDraw, ImageFont
@@ -127,13 +122,11 @@ jobs:
               draw = ImageDraw.Draw(img)
               r = int(sz * 0.22)
               draw.rounded_rectangle([0, 0, sz - 1, sz - 1], radius=r, fill=(225, 29, 72, 255))
-              # White sheet polygon
               x0, y0 = int(sz * 0.26), int(sz * 0.17)
               x1, y1 = int(sz * 0.74), int(sz * 0.83)
               fold = int(sz * 0.16)
               draw.polygon([(x0, y0), (x1 - fold, y0), (x1, y0 + fold), (x1, y1), (x0, y1)], fill=(255, 255, 255, 255))
               draw.polygon([(x1 - fold, y0), (x1 - fold, y0 + fold), (x1, y0 + fold)], fill=(253, 164, 175, 255))
-              # PDF label + 3 lines
               line_h = max(2, int(sz * 0.04))
               lx0, lx1 = int(sz * 0.33), int(sz * 0.67)
               draw.rounded_rectangle([lx0, int(sz * 0.58), lx1, int(sz * 0.58) + line_h], radius=line_h // 2, fill=(225, 29, 72, 255))
@@ -152,16 +145,26 @@ jobs:
 
       - name: Configure Camera & Storage Permissions
         run: |
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          if ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
-            sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />|' "$MANIFEST"
-          fi
-          if ! grep -q "requestLegacyExternalStorage" "$MANIFEST"; then
-            sed -i 's|<application|<application android:requestLegacyExternalStorage="true"|' "$MANIFEST"
-          fi
+          python3 - << 'PY'
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          with open(manifest_path, "r", encoding="utf-8") as f:
+              content = f.read()
+
+          perms = (
+              '<uses-permission android:name="android.permission.CAMERA" />\n'
+              '    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />\n'
+              '    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />'
+          )
+          target_perm = '<uses-permission android:name="android.permission.INTERNET" />'
+          if "android.permission.CAMERA" not in content and target_perm in content:
+              content = content.replace(target_perm, target_perm + "\n    " + perms, 1)
+
+          if "requestLegacyExternalStorage" not in content and "<application" in content:
+              content = content.replace("<application", '<application android:requestLegacyExternalStorage="true"', 1)
+
+          with open(manifest_path, "w", encoding="utf-8") as f:
+              f.write(content)
+          PY
 
       - name: Build PDF Craft Debug APK
         working-directory: android
@@ -175,3 +178,4 @@ jobs:
           name: PDF-Craft-v2.beta-Offline-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+          

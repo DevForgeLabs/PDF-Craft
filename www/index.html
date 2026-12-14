@@ -191,7 +191,6 @@
     @keyframes shutterFlash { 0% { opacity: 0.92; } 100% { opacity: 0; } }
     .shutter-flash-active { animation: shutterFlash 0.28s ease-out forwards; }
 
-    /* Pinch-to-Zoom PDF Preview Viewport */
     #previewViewport {
       overflow: auto;
       touch-action: pan-x pan-y;
@@ -207,10 +206,8 @@
 <body class="bg-black text-zinc-100 selection:bg-red-500/30">
   <div class="ambient-glow"></div>
 
-  <!-- Safe XSS-Free Toast Container -->
   <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] w-[92%] max-w-md flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Top Header -->
   <header class="sticky top-0 z-40 px-4 pb-3 bg-[#000000]/90 backdrop-blur-xl border-b border-white/10" style="padding-top: max(12px, env(safe-area-inset-top, 12px));">
     <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-3 min-w-0 flex-1">
@@ -249,10 +246,9 @@
     </div>
   </header>
 
-  <!-- Main Workspace -->
   <main class="relative z-10 max-w-5xl mx-auto px-4 pt-4 pb-28">
 
-    <!-- ==================== PANEL 1: HOME (VAULT) ==================== -->
+    <!-- PANEL 1: HOME -->
     <section id="panel-home" class="tab-panel active space-y-4">
       <div class="grid grid-cols-3 gap-2.5">
         <div class="glass-card rounded-2xl p-3.5">
@@ -285,7 +281,7 @@
       <div id="homePdfList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- ==================== PANEL 2: ALL 20 TOOLS ==================== -->
+    <!-- PANEL 2: ALL 20 TOOLS -->
     <section id="panel-tools" class="tab-panel space-y-4">
       <div class="glass-card rounded-2xl p-3 space-y-3">
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="toolCategoryTabs">
@@ -305,7 +301,7 @@
       <div id="toolsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
     </section>
 
-    <!-- ==================== PANEL 3 (CENTER): SMART SCANNER ==================== -->
+    <!-- PANEL 3 (CENTER): SMART SCANNER -->
     <section id="panel-scan" class="tab-panel space-y-4">
       <div class="glass-card rounded-2xl p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -389,7 +385,7 @@
       </div>
     </section>
 
-    <!-- ==================== PANEL 4: OFFLINE MULTI-PAGE AI OCR ==================== -->
+    <!-- PANEL 4: OFFLINE MULTI-PAGE AI OCR -->
     <section id="panel-ocr" class="tab-panel space-y-4">
       <div class="glass-card rounded-2xl p-4 space-y-4">
         <div class="flex items-center justify-between">
@@ -455,7 +451,7 @@
       </div>
     </section>
 
-    <!-- ==================== PANEL 5: SETTINGS & VAULT BACKUP ==================== -->
+    <!-- PANEL 5: SETTINGS & VAULT BACKUP -->
     <section id="panel-settings" class="tab-panel space-y-4">
       <div class="glass-card rounded-2xl p-4 space-y-4">
         <div class="flex items-center justify-between">
@@ -502,7 +498,6 @@
         </div>
       </div>
 
-      <!-- Workflow & Vault Backup -->
       <div class="glass-card rounded-2xl p-4 space-y-4">
         <h3 class="text-sm font-extrabold text-white">Workflow, Storage &amp; Vault Backup</h3>
 
@@ -574,7 +569,6 @@
         </div>
       </div>
 
-      <!-- Locked Official Studio Credit Card -->
       <div class="glass-card rounded-2xl p-4 border border-white/15 bg-gradient-to-r from-[#0b0b0f] via-black to-[#0b0b0f] select-none pointer-events-none" aria-readonly="true">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
@@ -592,7 +586,6 @@
     </section>
   </main>
 
-  <!-- ==================== 4-PANEL BOTTOM FROSTED-GLASS DOCK + CENTER SCANNER FAB ==================== -->
   <nav class="fixed bottom-0 inset-x-0 z-50 bottom-dock">
     <div class="max-w-lg mx-auto px-3 pt-2 pb-1.5 grid grid-cols-5 items-end">
       <button type="button" data-nav="home" onclick="switchPanel('home')" class="nav-btn flex flex-col items-center gap-1 py-1 text-zinc-400">
@@ -625,7 +618,6 @@
     </div>
   </nav>
 
-  <!-- ==================== TOOL WORKSPACE MODAL ==================== -->
   <div id="toolModal" class="fixed inset-0 z-[90] hidden bg-black/85 backdrop-blur-xl flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full max-w-2xl max-h-[92vh] bg-[#0b0b0f] border border-white/15 rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-black/60">
@@ -654,7 +646,6 @@
     </div>
   </div>
 
-  <!-- ==================== PINCH-TO-ZOOM PDF PREVIEW MODAL ==================== -->
   <div id="previewModal" class="fixed inset-0 z-[95] hidden bg-black/95 backdrop-blur-xl flex flex-col">
     <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 bg-[#0b0b0f]" style="padding-top: max(12px, env(safe-area-inset-top, 12px));">
       <div class="truncate pr-2 min-w-0">
@@ -662,9 +653,9 @@
         <p id="previewModalMeta" class="text-[11px] text-zinc-400">Pinch or tap + to zoom</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" onclick="adjustPreviewZoom(-0.35)" class="w-8 h-8 rounded-xl bg-[#13131a] border border-white/10 text-sm font-bold text-white flex items-center justify-center" title="Zoom Out">−</button>
-        <button type="button" id="previewZoomBadge" onclick="resetPreviewZoom()" class="px-2.5 h-8 rounded-xl bg-[#13131a] border border-white/10 text-[11px] font-mono font-bold text-zinc-200" title="Reset Zoom">100%</button>
-        <button type="button" onclick="adjustPreviewZoom(0.35)" class="w-8 h-8 rounded-xl bg-[#13131a] border border-white/10 text-sm font-bold text-white flex items-center justify-center" title="Zoom In">+</button>
+        <button type="button" onclick="adjustPreviewZoom(-0.35)" class="w-8 h-8 rounded-xl bg-[#13131a] border border-white/10 text-sm font-bold text-white flex items-center justify-center">−</button>
+        <button type="button" id="previewZoomBadge" onclick="resetPreviewZoom()" class="px-2.5 h-8 rounded-xl bg-[#13131a] border border-white/10 text-[11px] font-mono font-bold text-zinc-200">100%</button>
+        <button type="button" onclick="adjustPreviewZoom(0.35)" class="w-8 h-8 rounded-xl bg-[#13131a] border border-white/10 text-sm font-bold text-white flex items-center justify-center">+</button>
         <button type="button" onclick="closePreviewModal()" class="px-3 h-8 rounded-xl accent-bg text-xs font-bold text-white ml-1">Close</button>
       </div>
     </div>
@@ -675,7 +666,6 @@
     </div>
   </div>
 
-  <!-- ==================== APP UPDATE AVAILABLE POPUP MODAL ==================== -->
   <div id="updatePopupModal" class="fixed inset-0 z-[110] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-3xl glass-card border border-white/20 p-5 space-y-4 shadow-2xl">
       <div class="flex items-start justify-between gap-3">
@@ -708,7 +698,6 @@
   </div>
 
   <script>
-    // ==================== 1. APP VERSION & IN-APP UPDATE CHECKER ====================
     const APP_CURRENT_VERSION = '2.0.0-beta';
     const GITHUB_RELEASE_API = 'https://api.github.com/repos/DevForgeLabs/PDF-Craft/releases/latest';
 
@@ -761,7 +750,6 @@
       document.getElementById('updatePopupModal').classList.add('hidden');
     }
 
-    // ==================== 2. SECURITY, VALIDATION & UNICODE HELPERS ====================
     const MAX_FILE_BYTES = 120 * 1024 * 1024;
     const MAX_PAGE_GUARD = 500;
 
@@ -1026,7 +1014,6 @@
       document.querySelectorAll('.glass-select-menu').forEach(m => m.classList.add('hidden'));
     });
 
-    // ==================== 3. NAVIGATION & SETTINGS STATE ====================
     let activePanel = 'home';
     const ACCENT_THEMES = {
       crimson: { hex: '#ef4444', rgb: '239, 68, 68' },
@@ -1149,7 +1136,6 @@
       showToast('Theme & defaults restored!', 'success');
     }
 
-    // ==================== 4. INDEXEDDB VAULT + NATIVE ANDROID SAVER + BACKUP ====================
     const DB_NAME = 'PDFCraftDB';
     const DB_VERSION = 2;
     const STORE_NAME = 'documents';
@@ -1412,7 +1398,6 @@
       e.target.value = '';
     }
 
-    // ==================== 5. PINCH-TO-ZOOM PDF VIEWER ====================
     let previewZoomScale = 1.0;
     let pinchStartDist = 0;
     let pinchStartScale = 1.0;
@@ -1425,13 +1410,8 @@
       if (badge) badge.textContent = `${Math.round(previewZoomScale * 100)}%`;
     }
 
-    function adjustPreviewZoom(delta) {
-      setPreviewZoom(previewZoomScale + delta);
-    }
-
-    function resetPreviewZoom() {
-      setPreviewZoom(1.0);
-    }
+    function adjustPreviewZoom(delta) { setPreviewZoom(previewZoomScale + delta); }
+    function resetPreviewZoom() { setPreviewZoom(1.0); }
 
     function initPreviewPinchZoom() {
       const vp = document.getElementById('previewViewport');
@@ -1452,23 +1432,17 @@
           const dx = e.touches[0].clientX - e.touches[1].clientX;
           const dy = e.touches[0].clientY - e.touches[1].clientY;
           const dist = Math.hypot(dx, dy);
-          const ratio = dist / pinchStartDist;
-          setPreviewZoom(pinchStartScale * ratio);
+          setPreviewZoom(pinchStartScale * (dist / pinchStartDist));
         }
       }, { passive: true });
 
-      vp.addEventListener('touchend', () => {
-        pinchStartDist = 0;
-      }, { passive: true });
+      vp.addEventListener('touchend', () => { pinchStartDist = 0; }, { passive: true });
 
-      // Double-tap to toggle 100% <-> 200% zoom
       let lastTap = 0;
       vp.addEventListener('touchend', (e) => {
         if (e.touches.length > 0) return;
         const now = Date.now();
-        if (now - lastTap < 280) {
-          setPreviewZoom(previewZoomScale > 1.2 ? 1.0 : 2.0);
-        }
+        if (now - lastTap < 280) setPreviewZoom(previewZoomScale > 1.2 ? 1.0 : 2.0);
         lastTap = now;
       });
     }
@@ -1487,7 +1461,6 @@
       try {
         const pdf = await pdfjsLib.getDocument({ data: doc.bytes.slice(0) }).promise;
         container.innerHTML = '';
-        // Render at high 2.2x DPI so zooming in keeps text razor-sharp
         for (let p = 1; p <= pdf.numPages; p++) {
           const page = await pdf.getPage(p);
           const vp = page.getViewport({ scale: 2.2 });
@@ -1616,7 +1589,6 @@
       safeRefreshIcons();
     }
 
-    // ==================== 6. UNCLIPPED HOME CARD "TOOL" MODAL (ALL 20 TOOLS) ====================
     function toggleSendToToolMenu(e, docId) {
       e.stopPropagation();
       const doc = vaultDocs.find(d => d.id === docId);
@@ -1645,7 +1617,6 @@
       safeRefreshIcons();
     }
 
-    // ==================== 7. SMART SCANNER WITH AUTO DOCUMENT BOUNDARY TRIM ====================
     let scannerStream = null;
     let cameraFacingMode = 'environment';
     let currentScanFilter = 'magic';
@@ -1847,7 +1818,6 @@
       switchPanel('home');
     }
 
-    // ==================== 8. ALL 20 HARDENED PDF TOOLS ENGINE ====================
     const TOOLS_CATALOG = [
       { id: 'merge', name: 'Merge PDF', cat: 'organize', icon: 'layers', desc: 'Combine multiple PDFs with page count & reorder' },
       { id: 'split', name: 'Split PDF', cat: 'organize', icon: 'scissors', desc: 'Split into ranges or every N pages' },
@@ -2807,7 +2777,6 @@
       }
     }
 
-    // ==================== 9. MASTER EXECUTION WITH BEFORE/AFTER SIZE REPORTING ====================
     async function executeActiveTool() {
       if (!activeTool) return;
       const { PDFDocument, rgb, degrees, StandardFonts } = window.PDFLib;
@@ -3268,7 +3237,6 @@
       return Array.from(result).sort((a, b) => a - b);
     }
 
-    // ==================== 10. 100% OFFLINE MULTI-PAGE AI OCR ====================
     let ocrSelectedFile = null;
     let activeOcrWorker = null;
     let ocrCancelled = false;
@@ -3292,26 +3260,33 @@
       showToast('OCR cancelled', 'info');
     }
 
-    async function createOfflineAwareOcrWorker(lang, logger) {
-      // Try bundled local Tesseract worker + core + traineddata first for 100% offline execution
+    async function createOfflineAwareOcrWorker(langSelection, logger) {
+      if (!window.Tesseract || typeof Tesseract.createWorker !== 'function') {
+        throw new Error('OCR engine not loaded yet');
+      }
+      const langs = String(langSelection || 'eng').includes('+')
+        ? String(langSelection).split('+').map(s => s.trim()).filter(Boolean)
+        : String(langSelection || 'eng');
+
       try {
-        const localCheck = await fetch('./vendor/tesseract-worker.min.js', { method: 'HEAD' });
-        if (localCheck.ok) {
-          return await Tesseract.createWorker(lang, 1, {
+        const probe = await fetch('./vendor/tessdata/eng.traineddata.gz', { cache: 'no-store' });
+        if (probe.ok) {
+          return await Tesseract.createWorker(langs, 1, {
             workerPath: './vendor/tesseract-worker.min.js',
             corePath: './vendor/tesseract-core.wasm.js',
             langPath: './vendor/tessdata',
+            gzip: true,
             logger
           });
         }
       } catch (_) {}
-      // Automatic fallback to online CDN if running in web browser preview without local vendor/
-      return await Tesseract.createWorker(lang, 1, { logger });
+
+      return await Tesseract.createWorker(langs, 1, { logger });
     }
 
     async function runOcrExtraction() {
       if (!ocrSelectedFile) return showToast('Upload an image or PDF first', 'error');
-      const lang = document.getElementById('ocrLangSelect').getGlassValue();
+      const lang = document.getElementById('ocrLangSelect')?.getGlassValue() || 'eng';
       const progressWrap = document.getElementById('ocrProgressWrap');
       const progressBar = document.getElementById('ocrProgressBar');
       const statusText = document.getElementById('ocrStatusText');
@@ -3321,15 +3296,16 @@
       ocrCancelled = false;
       progressWrap.classList.remove('hidden');
       cancelBtn.classList.remove('hidden');
-      progressBar.style.width = '5%';
-      pctText.textContent = '5%';
-      statusText.textContent = 'Starting offline OCR worker...';
+      progressBar.style.width = '8%';
+      pctText.textContent = '8%';
+      statusText.textContent = 'Loading OCR language model...';
 
       try {
         const logger = m => {
+          if (ocrCancelled) return;
           if (m.status) statusText.textContent = m.status;
           if (typeof m.progress === 'number') {
-            const pct = Math.round(m.progress * 100);
+            const pct = Math.max(8, Math.round(m.progress * 100));
             progressBar.style.width = `${pct}%`;
             pctText.textContent = `${pct}%`;
           }
@@ -3338,6 +3314,7 @@
         activeOcrWorker = await createOfflineAwareOcrWorker(lang, logger);
 
         if (ocrSelectedFile.type === 'application/pdf') {
+          if (!window.pdfjsLib) throw new Error('PDF renderer not available');
           const buf = new Uint8Array(await ocrSelectedFile.arrayBuffer());
           const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
           const indices = parsePageRanges(document.getElementById('ocrPdfPageInput').value || '1', pdf.numPages);
@@ -3347,30 +3324,48 @@
           for (let i = 0; i < targetPages.length; i++) {
             if (ocrCancelled) break;
             const pageNum = targetPages[i] + 1;
-            statusText.textContent = `Scanning page ${pageNum} (${i + 1}/${targetPages.length})...`;
+            statusText.textContent = `Recognizing page ${pageNum} (${i + 1}/${targetPages.length})...`;
             const page = await pdf.getPage(pageNum);
             const vp = page.getViewport({ scale: 2.0 });
             const canvas = document.createElement('canvas');
             canvas.width = vp.width;
             canvas.height = vp.height;
-            await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
             const { data: { text } } = await activeOcrWorker.recognize(canvas);
             releaseCanvas(canvas);
-            outputs.push(`--- Page ${pageNum} ---\n${text.trim()}`);
+            outputs.push(`--- Page ${pageNum} ---\n${(text || '').trim()}`);
           }
+
           if (!ocrCancelled) {
-            document.getElementById('ocrResultTextarea').value = outputs.join('\n\n');
-            showToast(`Extracted text from ${targetPages.length} page(s)!`, 'success');
+            const finalText = outputs.join('\n\n').trim();
+            document.getElementById('ocrResultTextarea').value = finalText || '(No text detected on selected page)';
+            showToast(`OCR finished (${targetPages.length} page(s))`, 'success');
           }
         } else {
-          const { data: { text } } = await activeOcrWorker.recognize(ocrSelectedFile);
+          statusText.textContent = 'Recognizing image text...';
+          const img = await loadImageFromFile(ocrSelectedFile);
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          canvas.getContext('2d').drawImage(img, 0, 0);
+
+          const { data: { text } } = await activeOcrWorker.recognize(canvas);
+          releaseCanvas(canvas);
+
           if (!ocrCancelled) {
-            document.getElementById('ocrResultTextarea').value = text.trim();
+            const cleanOut = (text || '').trim();
+            document.getElementById('ocrResultTextarea').value = cleanOut || '(No readable text found in image)';
             showToast('OCR text extraction complete!', 'success');
           }
         }
       } catch (err) {
-        if (!ocrCancelled) showToast(`OCR error: ${err.message}`, 'error');
+        if (!ocrCancelled) {
+          showToast(`OCR failed: ${err && err.message ? err.message : 'Check network or local files'}`, 'error');
+        }
       } finally {
         if (activeOcrWorker) {
           try { await activeOcrWorker.terminate(); } catch (_) {}
@@ -3405,7 +3400,6 @@
       showToast(`Saved Unicode PDF (${formatSize(outBytes.byteLength)})`, 'success');
     }
 
-    // ==================== 11. INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', async () => {
       await window.__vendorReady;
       if (window.pdfjsLib) {
@@ -3491,7 +3485,6 @@
       try { await refreshHomeVault(); } catch (_) {}
       safeRefreshIcons();
 
-      // Silent background check for newer GitHub releases when online
       setTimeout(() => checkForAppUpdate(false), 2500);
     });
   </script>
